@@ -67,7 +67,7 @@ Second, this ceiling yields the \emph{exact closed-form} $n$-qubit quantum Boole
   \qquad \lim_{n\to\infty} n\,\qBr_{n,2,\Pauli}(\mathrm{all}) \;=\; \frac{\ln 2}{\sqrt{3}},
 \]
 closing the $9\times$ interval $\bigl[\frac{2^{1/n}-1}{9}, 2^{1/n}-1\bigr]$ of Volberg--Zhang~\cite[Remark~5.6]{VZ24} completely ($3\sqrt{3} \approx 5.196\times$ sharper lower bound) and proving a strict $\frac{1}{\sqrt{3}}$ quantum--classical separation against the classical Boolean radius $2^{1/n}-1$ of Defant--Masty{\l}o--P\'erez~\cite{DMP18}. For general qudits $K \ge 2$, we prove $\inf_{\mathcal{B}}\qBr_{n,K,\mathcal{B}}(\mathrm{all}) = \frac{2^{1/n}-1}{(K-1)\sqrt{K+1}}$ via an explicit real orthogonal Householder basis rotation.
-Third, we establish an \emph{entanglement phase transition} in the locality-weighted Pauli/qudit $\ell_1$-norm $M_{n,K,\mathcal{B}}(r)$ localized to the explicit window $[r_{\mathrm{rig}}(K), r_{\Haar}(K)]$ (Theorem~\ref{thm:phase-transition}): for $r \le r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$, $M_{n,K,\mathcal{B}}(r)$ obeys the product-state ceiling (attained by product states in $L_1$-maximal bases such as Pauli and the Householder basis $\mathcal{B}_*$), whereas for all $r > r_{\Haar}(K) := \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}}$, Haar-random entangled states beat every product state exponentially, proved non-asymptotically via exact $S_4$ Weingarten fourth moments and complemented by an explicit $2$-qubit rotated-Bell crossover at $r > \sqrt{3}$. At $r = 1$, matching our Haar lower bound with global Parseval yields the exact asymptotic limit $\lim_{n\to\infty} M_{n,K,\mathcal{B}}(1)^{1/n} = K^{3/2}$ for every $K \ge 2$ and every basis $\mathcal{B}$ (giving $2\sqrt{2}$ for qubits and maximal stabilizer R\'enyi-$\frac{1}{2}$ magic density~$1$).
+Third, we establish an \emph{entanglement phase transition} in the locality-weighted Pauli/qudit $\ell_1$-norm $M_{n,K,\mathcal{B}}(r)$ localized to the explicit window $[r_{\mathrm{rig}}(K), r_{\Haar}(K)]$ (Theorem~\ref{thm:phase-transition}): for $r \le r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$, $M_{n,K,\mathcal{B}}(r)$ obeys the product-state ceiling (attained by product states in $L_1$-maximal bases such as Pauli and the Householder basis $\mathcal{B}_*$), whereas for all $r > r_{\Haar}(K) := \frac{\sqrt{K+1}+\sqrt{K}}{(1+\sqrt{K})\sqrt{K+1}}$, Haar-random entangled states beat every product state exponentially, proved non-asymptotically via exact $S_4$ Weingarten fourth moments and complemented by an explicit $2$-qubit rotated-Bell crossover at $r > \sqrt{3}$. At $r = 1$, matching our Haar lower bound with global Parseval yields the exact asymptotic limit $\lim_{n\to\infty} M_{n,K,\mathcal{B}}(1)^{1/n} = K^{3/2}$ for every $K \ge 2$ and every basis $\mathcal{B}$ (giving $2\sqrt{2}$ for qubits and maximal stabilizer R\'enyi-$\frac{1}{2}$ magic density~$1$).
 Fourth, answering~\cite[Remark~5.4]{VZ24}, we observe that dropping Hermiticity collapses the complex quantum Boolean radius identically to $\qBr_{n,K,\mathcal{B}}^{\C}(\mathrm{all}) = 0$, while the non-Hermitian $\ell_2$-Bohr radius and centered ($\hat{A}_0=0$) complex radius remain strictly positive of order $\Omega\bigl(\sqrt{(2^{1/n}-1)/(K^2-1)}\bigr)$, attaining exact equality $1/\sqrt{3}$ at $n=1, K=2$ (Theorem~\ref{thm:nonhermitian}).
 Fifth, combining Matrix Rademacher concentration with the basis-invariant identity $\sum_{a=1}^{K^2-1} E_a^2 = (K^2-1)I_K$ and a self-contained noncommutative Bohnenblust--Hille reduction, we prove strict quantum--classical separation for homogeneous observables across all $K \ge 2$ and all bases $\mathcal{B}$ (Theorem~\ref{thm:homogeneous}):
 \begin{multline*}
@@ -144,7 +144,7 @@ In this paper we address these questions for arbitrary local dimension $K \ge 2$
   This completely closes~\eqref{eq:vz-rem56} (improving the lower bound of~\cite[Remark~5.6]{VZ24} by $3\sqrt{3} \approx 5.196\times$) and proves an exact $\frac{1}{\sqrt{3}}$ quantum--classical separation against $\Br_n(\mathrm{all}) = 2^{1/n}-1$. For arbitrary $K \ge 2$, an explicit real orthogonal Householder rotation in $O(K^2-1)$ produces a Hermitian trace-orthonormal basis $\mathcal{B}_*$ achieving exact equality $\inf_{\mathcal{B}} \qBr_{n,K,\mathcal{B}}(\mathrm{all}) = \frac{2^{1/n}-1}{(K-1)\sqrt{K+1}}$ for all $n \ge 1, K \ge 2$.
 
   \item \textbf{Subcritical vs.\ Supercritical Entanglement Phase Transition (Theorem~\ref{thm:phase-transition}).}
-  Consider $M_{n,K,\mathcal{B}}(r) := \sup_{\|\psi\|_2=1}\sum_\alpha r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|$. While $r \le r_{\mathrm{rig}}(K) := (K+1)^{-1/2}$ obeys the product-state ceiling $P_{n,K}(r) = (1+(K-1)\sqrt{K+1}\,r)^n$ (attained by product states in $L_1$-maximal bases such as Pauli and $\mathcal{B}_*$, and strictly tighter than global Parseval for $r \in [0, r_{\mathrm{rig}}(K))$ with exact tangency at $r_{\mathrm{rig}}(K)$), we prove that for every $r > r_{\Haar}(K) := \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}} \in [1.3032\ldots, 2)\,r_{\mathrm{rig}}(K)$---and in particular at $r = 1$ for \emph{all} $K \ge 2$---Haar-random entangled states beat $P_{n,K}(r)$ by an \emph{exponential factor} $\bigl(\frac{1+(K^2-1)r}{\sqrt{K}(1+(K-1)\sqrt{K+1}\,r)}\bigr)^n$. Our proof is fully non-asymptotic for every $K \ge 2$ and every basis $\mathcal{B}$, via the exact $S_4$ Weingarten fourth-moment formula $\E_{\Haar}[\langle\psi|E_\alpha|\psi\rangle^4] = \frac{3D^2+6\Tr(E_\alpha^4)}{D(D+1)(D+2)(D+3)} < \frac{9}{(D+1)^2}$ ($D = K^n$), complemented at $K=2$ by the exact Beta moment $2^{1-2^n}\binom{2^n-1}{2^{n-1}}$ and an explicit $n=2$ rotated-Bell crossover $1 + 5r^2 > (1+\sqrt{3}\,r)^2 \iff r > \sqrt{3}$. Moreover, at $r = 1$, matching our Haar lower bound with the global Parseval upper bound yields the exact asymptotic limit $\lim_{n\to\infty} M_{n,K,\mathcal{B}}(1)^{1/n} = K^{3/2}$ for every $K \ge 2$ and every basis $\mathcal{B}$ (yielding $2\sqrt{2}$ for qubits and maximal asymptotic stabilizer R\'enyi-$\frac{1}{2}$ entropy density~$1$~\cite{LOH22}).
+  Consider $M_{n,K,\mathcal{B}}(r) := \sup_{\|\psi\|_2=1}\sum_\alpha r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|$. While $r \le r_{\mathrm{rig}}(K) := (K+1)^{-1/2}$ obeys the product-state ceiling $P_{n,K}(r) = (1+(K-1)\sqrt{K+1}\,r)^n$ (attained by product states in $L_1$-maximal bases such as Pauli and $\mathcal{B}_*$, and strictly tighter than global Parseval for $r \in [0, r_{\mathrm{rig}}(K))$ with exact tangency at $r_{\mathrm{rig}}(K)$), we prove that for every $r > r_{\Haar}(K) := \frac{\sqrt{K+1}+\sqrt{K}}{(1+\sqrt{K})\sqrt{K+1}} \in [1.3032\ldots, 2)\,r_{\mathrm{rig}}(K)$---and in particular at $r = 1$ for \emph{all} $K \ge 2$---Haar-random entangled states beat $P_{n,K}(r)$ by an \emph{exponential factor} $\bigl(\frac{1+(K^2-1)r}{\sqrt{K}(1+(K-1)\sqrt{K+1}\,r)}\bigr)^n$. Our proof is fully non-asymptotic for every $K \ge 2$ and every basis $\mathcal{B}$, via the exact $S_4$ Weingarten fourth-moment formula $\E_{\Haar}[\langle\psi|E_\alpha|\psi\rangle^4] = \frac{3D^2+6\Tr(E_\alpha^4)}{D(D+1)(D+2)(D+3)} < \frac{9}{(D+1)^2}$ ($D = K^n$), complemented at $K=2$ by the exact Beta moment $2^{1-2^n}\binom{2^n-1}{2^{n-1}}$ and an explicit $n=2$ rotated-Bell crossover $1 + 5r^2 > (1+\sqrt{3}\,r)^2 \iff r > \sqrt{3}$. Moreover, at $r = 1$, matching our Haar lower bound with the global Parseval upper bound yields the exact asymptotic limit $\lim_{n\to\infty} M_{n,K,\mathcal{B}}(1)^{1/n} = K^{3/2}$ for every $K \ge 2$ and every basis $\mathcal{B}$ (yielding $2\sqrt{2}$ for qubits and maximal asymptotic stabilizer R\'enyi-$\frac{1}{2}$ entropy density~$1$~\cite{LOH22}).
 
   \item \textbf{Non-Hermitian Collapse, $\ell_2$-Bohr Radius, and Centered Operators (Theorem~\ref{thm:nonhermitian}).}
   Answering~\cite[Remark~5.4]{VZ24}, we observe that for non-Hermitian operators $A \in M_K(\C)^{\otimes n}$ (and equally for complex-valued Boolean functions $f:\{-1,1\}^n\to\C$), the standard Bohr radius collapses identically: $\qBr_{n,K,\mathcal{B}}^{\C}(\mathrm{all}) = 0$ for all $n \ge 1, K \ge 2$, witnessed by $A_\varepsilon = I + i\varepsilon (E_1 \otimes I^{\otimes(n-1)})$. By contrast, the natural non-Hermitian $\ell_2$-Bohr radius ($|\hat{A}_0|^2 + (\sum_{\alpha\ne 0}|\hat{A}_\alpha|r^{|\alpha|})^2 \le \|A\|_\op^2$) and the centered ($\hat{A}_0=0$) complex Bohr radius both satisfy $\ge \sqrt{\frac{2^{1/n}-1}{K^2-1}}$, with exact equality $\qBr_{1,2,\Pauli}^{(2)}(\mathrm{all}) = \qBr_{1,2,\Pauli}^{\C,0}(\mathrm{all}) = \frac{1}{\sqrt{3}}$ at $n=1, K=2$.
@@ -238,7 +238,7 @@ Let $K \ge 2$, $n \ge 1$, $D = K^n$, and let $\mathcal{B} = \{I_K, E_1, \dots, E
 \]
 This immediately proves (ii) $\Leftrightarrow$ (iii).
 
-To show (iii) $\Rightarrow$ (i), fix any self-adjoint $A \in M_K(\C)^{\otimes n}$ with $\|A\|_\op \le 1$. Since $\hat{A}_\alpha \in \R$ for all $\alpha$, by replacing $A$ with $-A$ if necessary we may assume $\hat{A}_0 \ge 0$, and there exist signs $\epsilon_\alpha \in \{-1,1\}$ ($\alpha \ne 0$) such that
+To show (iii) $\Rightarrow$ (i), fix any nonzero self-adjoint $A \in M_K(\C)^{\otimes n}$; by homogeneity we may assume $\|A\|_\op = 1$. Since $\hat{A}_\alpha \in \R$ for all $\alpha$, by replacing $A$ with $-A$ if necessary we may assume $\hat{A}_0 \ge 0$, and there exist signs $\epsilon_\alpha \in \{-1,1\}$ ($\alpha \ne 0$) such that
 \[
   \sum_\alpha |\hat{A}_\alpha|\, r^{|\alpha|}
   \;=\; \frac{1}{D}\Tr\bigl(A(I_D + H_\epsilon)\bigr),
@@ -416,7 +416,7 @@ Let $K \ge 2$ and let $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ be any Herm
 \[
   r_{\mathrm{rig}}(K) \;:=\; \frac{1}{\sqrt{K+1}},
   \qquad
-  r_{\Haar}(K) \;:=\; \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}}.
+  r_{\Haar}(K) \;:=\; \frac{\sqrt{K+1}+\sqrt{K}}{(1+\sqrt{K})\sqrt{K+1}}.
 \]
 \begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=4pt]
   \item \emph{(Subcritical Product Ceiling and Exact Parseval Tangency.)} For every $r \in [0, r_{\mathrm{rig}}(K)]$ and every $n \ge 1$,
@@ -455,8 +455,8 @@ Let $K \ge 2$ and let $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ be any Herm
   \]
   and therefore $M_{n,K,\mathcal{B}}(r) / P_{n,K}(r) \ge \frac{1}{3\sqrt{2}}\,\rho_K(r)^n \to +\infty$ exponentially as $n \to \infty$. The threshold ratio satisfies
   \[
-    \frac{r_{\Haar}(K)}{r_{\mathrm{rig}}(K)} \;=\; \frac{\sqrt{K+1}+\sqrt{K}}{\sqrt{K}+1}
-    \;\in\; \left[\frac{\sqrt{3}+\sqrt{2}}{\sqrt{2}+1},\, 2\right) \approx [1.303225,\, 2).
+    \frac{r_{\Haar}(K)}{r_{\mathrm{rig}}(K)} \;=\; \frac{\sqrt{K+1}+\sqrt{K}}{1+\sqrt{K}}
+    \;\in\; \left[\frac{\sqrt{3}+\sqrt{2}}{1+\sqrt{2}},\, 2\right) \approx [1.303225,\, 2).
   \]
   In particular, $r_{\Haar}(K) < 1$ for \emph{every} $K \ge 2$ via the exact identity
   \begin{equation}\label{eq:r1-haar-beats-prod}
@@ -536,9 +536,9 @@ since $\frac{d}{dx}\bigl[-x^m(1-x)^m/m\bigr] = (2x-1)x^{m-1}(1-x)^{m-1}$ and $\m
 Factoring the left-hand coefficient as $(K-1)\sqrt{K+1}(\sqrt{K+1}-\sqrt{K}) > 0$ and multiplying numerator and denominator by $(\sqrt{K+1}+\sqrt{K})$ (using $(\sqrt{K+1}-\sqrt{K})(\sqrt{K+1}+\sqrt{K}) = 1$ and $K-1 = (\sqrt{K}-1)(\sqrt{K}+1)$) yields the exact threshold
 \[
   r \;>\; \frac{\sqrt{K}-1}{(K-1)\sqrt{K+1}(\sqrt{K+1}-\sqrt{K})}
-  \;=\; \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}} \;=\; r_{\Haar}(K).
+  \;=\; \frac{\sqrt{K+1}+\sqrt{K}}{(1+\sqrt{K})\sqrt{K+1}} \;=\; r_{\Haar}(K).
 \]
-Dividing by $r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$ gives $\frac{r_{\Haar}(K)}{r_{\mathrm{rig}}(K)} = \frac{\sqrt{K+1}+\sqrt{K}}{\sqrt{K}+1}$. Setting $u := \sqrt{K} \ge \sqrt{2}$, we rewrite
+Dividing by $r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$ gives $\frac{r_{\Haar}(K)}{r_{\mathrm{rig}}(K)} = \frac{\sqrt{K+1}+\sqrt{K}}{1+\sqrt{K}}$. Setting $u := \sqrt{K} \ge \sqrt{2}$, we rewrite
 \[
   \frac{\sqrt{u^2+1}+u}{u+1}
   \;=\; 1 + \frac{\sqrt{u^2+1}-1}{u+1}
@@ -580,7 +580,7 @@ $20$ & $0.218218$ & $0.361084$ & $1.654694$ & $88.068938$ & $89.442719$ & $0.011
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:phase-transition} exhibits the sharp quantitative window $[r_{\mathrm{rig}}(K), r_{\Haar}(K)]$ across local dimensions $K$. Note that our numerical experiments on $n=2$ qubits (exhaustive over all $2^{15} = 32{,}768$ sign vectors $\epsilon \in \{\pm 1\}^{15}$) confirm that $M_{2,2,\Pauli}(r) = (1+\sqrt{3}\,r)^2$ holds even up to $r = 1$, so for $n=2$ the exact onset of entanglement advantage occurs strictly above $r = 1$ (and by Theorem~\ref{thm:phase-transition}(d) at most at $r = \sqrt{3}$), whereas as $n \to \infty$ the thermodynamic critical point $r_c(K) := \inf\{r > 0 : \limsup_{n\to\infty} M_{n,K,\mathcal{B}}(r)^{1/n} > 1 + (K-1)\sqrt{K+1}\,r\}$ is rigorously pinned to $[r_{\mathrm{rig}}(K), r_{\Haar}(K)]$.
+Table~\ref{tab:phase-transition} exhibits the sharp quantitative window $[r_{\mathrm{rig}}(K), r_{\Haar}(K)]$ across local dimensions $K$. Note that our numerical experiments on $n=2$ qubits (exhaustive over all $2^{15} = 32{,}768$ sign vectors $\epsilon \in \{\pm 1\}^{15}$) confirm that $M_{2,2,\Pauli}(r) = (1+\sqrt{3}\,r)^2$ holds even up to $r = 1$, so for $n=2$ the exact onset of entanglement advantage occurs strictly above $r = 1$ (and by Theorem~\ref{thm:phase-transition}(d) at most at $r = \sqrt{3}$), whereas as $n \to \infty$ the thermodynamic critical point $r_c(K,\mathcal{B}) := \inf\{r > 0 : \limsup_{n\to\infty} M_{n,K,\mathcal{B}}(r)^{1/n} > 1 + L_1(\mathcal{B})\,r\}$ is rigorously pinned to $[r_{\mathrm{rig}}(K), r_{\Haar}(K)]$ for every $L_1$-maximal basis $\mathcal{B}$ (and satisfies $r_c(K,\mathcal{B}) \le r_{\Haar}(K)$ for every basis $\mathcal{B}$).
 
 %======================================================================
 \section{Non-Hermitian Collapse, \texorpdfstring{$\ell_2$}{l2}-Bohr Radius, and Centered Operators}\label{sec:nonhermitian}
@@ -720,7 +720,10 @@ Let $K \ge 2$ and let $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ be any Herm
     \;\le\; \limsup_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,2,\Pauli}(\mathrm{hom})
     \;\le\; \frac{1}{\sqrt{3}},
   \end{equation}
-  which strictly tightens~\eqref{eq:vz-hom-bracket} from $\bigl[\frac{1}{3\sqrt{3}}, 1\bigr]$ to $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$ from both sides (cutting the upper-to-lower ratio by $3\times$) and proves strict quantum--classical separation against $\lim_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\Br_n(\mathrm{hom}) = 1$. Moreover, for fixed $d \ge 2$, combining~\eqref{eq:fixed-degree-sandwich} with~\cite[Theorem~5.5]{VZ24} and~\cite[Theorem~1.2]{DMP18} gives $\Omega_d(n^{-\frac{d-1}{2d}}) \le \qBr_{n,2,\Pauli}(\le d) \le \qBr_{n,2,\Pauli}(=d) \le \frac{(2n\ln 2 + 2\ln 2 + 1)^{1/(2d)}}{\sqrt{3}\binom{n}{d}^{1/(2d)}}$.
+  which strictly tightens~\eqref{eq:vz-hom-bracket} from $\bigl[\frac{1}{3\sqrt{3}}, 1\bigr]$ to $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$ from both sides (cutting the upper-to-lower ratio by $3\times$) and proves strict quantum--classical separation against $\lim_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\Br_n(\mathrm{hom}) = 1$. Moreover, for every fixed $d \ge 2$ and every $n \ge 2$, combining~\cite[Theorem~5.5]{VZ24} and~\cite[Theorem~4.1]{DMP18} with the rotated degree-$2$ witness $A_{\mathrm{rot}} := I - \frac{2}{n^2}\bigl(\sum_{j=1}^n S_j\bigr)^2$ ($S_j := \frac{X_j+Y_j+Z_j}{\sqrt{3}}$) yields the exact decay exponent
+  \[
+    \Omega_d(n^{-1/2}) \;\le\; \qBr_{n,2,\Pauli}(\le d) \;\le\; \qBr_{n,2,\Pauli}(\le 2) \;\le\; \frac{1}{\sqrt{3(n-1)}}.
+  \]
 \end{enumerate}
 \end{theorem}
 
@@ -741,7 +744,7 @@ where $\{\varepsilon_\alpha\}_{|\alpha|=d}$ are independent Rademacher signs ($\
 \[
   \sigma^2 \;:=\; \Bigl\|\sum_{|\alpha|=d} E_\alpha^2\Bigr\|_\op \;=\; \binom{n}{d}(K^2-1)^d \;=\; N_{n,K,d}.
 \]
-By the Matrix Rademacher inequality~\cite[Theorem~4.1.1]{Tro12} (using $\E[e^{\theta \varepsilon_\alpha E_\alpha}] = \cosh(\theta E_\alpha) \preceq e^{\theta^2 E_\alpha^2/2}$ and Lieb's concavity theorem on $M_D(\C)$, $D = K^n$), for every $t > 0$,
+By the Matrix Rademacher inequality~\cite[Theorem~4.1]{Tro12} (using $\E[e^{\theta \varepsilon_\alpha E_\alpha}] = \cosh(\theta E_\alpha) \preceq e^{\theta^2 E_\alpha^2/2}$ and Lieb's concavity theorem on $M_D(\C)$, $D = K^n$), for every $t > 0$,
 \[
   \PP\bigl(\|A\|_\op \ge t\bigr) \;\le\; 2D\,\exp\!\left(-\frac{t^2}{2\sigma^2}\right) \;=\; 2K^n\exp\!\left(-\frac{t^2}{2N_{n,K,d}}\right).
 \]
@@ -808,7 +811,19 @@ To prove $B(K,\mathcal{B}) \le M_{\mathcal{B}}\sqrt{K^2-1} \le \sqrt{K(K^2-1)}$ 
 whence $\BH_{M_K,\mathcal{B}}^{=d} \le M_{\mathcal{B}}^d (K^2-1)^{\frac{d+1}{2}} \BH_{\le d}^{\{\pm 1\}}$. Taking $d$-th roots and using $(\BH_{\le d}^{\{\pm 1\}})^{1/d} \to 1$~\cite{DMP19} yields $B(K,\mathcal{B}) \le M_{\mathcal{B}}\sqrt{K^2-1} \le \sqrt{K(K^2-1)}$ (for improved $O(K)$ bounds on $B(K,\mathcal{B})$, see~\cite[Theorem~2.1, Theorem~3.3, and Corollary~3.5]{Eri26}).
 
 \medskip
-\noindent\emph{Part (c).} For $K=2$ and $\mathcal{B} = \Pauli$, every Pauli matrix satisfies $\|E_a\|_\op = 1$, so $M_{\Pauli} = 1$ and the proof above immediately gives $B(2,\Pauli) \le \sqrt{3}$. Plugging $K=2$ and $B(2,\Pauli) \le \sqrt{3}$ into~\eqref{eq:hom-sandwich} yields $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$, establishing~\eqref{eq:qubit-hom-sandwich}.
+\noindent\emph{Part (c).} For $K=2$ and $\mathcal{B} = \Pauli$, every Pauli matrix satisfies $\|E_a\|_\op = 1$, so $M_{\Pauli} = 1$ and the proof above immediately gives $B(2,\Pauli) \le \sqrt{3}$. Plugging $K=2$ and $B(2,\Pauli) \le \sqrt{3}$ into~\eqref{eq:hom-sandwich} yields $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$, establishing~\eqref{eq:qubit-hom-sandwich}. Finally, for fixed $d \ge 2$ and $n \ge 2$, the lower bound $\qBr_{n,2,\Pauli}(\le d) \ge \frac{1}{3}\Br_{3n}(\le d) = \Omega_d(n^{-1/2})$ follows from~\cite[Theorem~5.5]{VZ24} and~\cite[Theorem~4.1]{DMP18}. For the matching upper bound, let $S_j := \frac{X_j+Y_j+Z_j}{\sqrt{3}}$ act on qubit $j$; the operators $S_1,\dots,S_n$ commute pairwise and each satisfies $S_j^2 = I$. Hence
+\[
+  A_{\mathrm{rot}}
+  \;:=\; I - \frac{2}{n^2}\left(\sum_{j=1}^n S_j\right)^2
+  \;=\; \left(1 - \frac{2}{n}\right)I - \frac{4}{n^2}\sum_{1 \le i < j \le n} S_i S_j
+\]
+is self-adjoint of Hamming degree $2$ with eigenvalues $1 - 2\bigl(\frac{1}{n}\sum_{j=1}^n \epsilon_j\bigr)^2 \in [-1,1]$ ($\epsilon_j \in \{-1,1\}$), attaining $-1$ so $\|A_{\mathrm{rot}}\|_\op = 1$. Since each pair $S_i S_j = \frac{1}{3}\sum_{a,b=1}^3 \sigma_{i,a}\sigma_{j,b}$ contributes $9 \cdot \frac{4}{3n^2} = \frac{12}{n^2}$ to the degree-$2$ coefficient $\ell_1$-norm, the Bohr inequality on $A_{\mathrm{rot}}$ requires
+\[
+  \left(1 - \frac{2}{n}\right) + \binom{n}{2}\frac{12}{n^2}\,r^2
+  \;=\; 1 - \frac{2}{n} + \frac{6(n-1)}{n}r^2 \;\le\; 1
+  \;\Longleftrightarrow\; r \;\le\; \frac{1}{\sqrt{3(n-1)}}.
+\]
+Since $A_{\mathrm{rot}}$ has degree $2 \le d$, this yields $\qBr_{n,2,\Pauli}(\le d) \le \qBr_{n,2,\Pauli}(\le 2) \le \frac{1}{\sqrt{3(n-1)}}$.
 \end{proof}
 
 %======================================================================
@@ -819,15 +834,15 @@ Every universal combinatorial, algebraic, and discrete structural pillar underly
 
 \subsection{Standalone Choice-Free Lean 4.36.0 Formalization (18/18 Theorems Audited)}
 
-The module \texttt{lean/QuantumBohr.lean} proves 18 theorems with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and \textbf{zero \texttt{Classical.choice}}---as certified by running \texttt{\#print axioms} on all 18 theorems in \texttt{lean/AuditAxioms.lean} (3 theorems are literally axiom-free; 15 depend only on \texttt{[propext, Quot.sound]}):
+The module \texttt{lean/QuantumBohr.lean} proves 18 theorems with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and \textbf{zero \texttt{Classical.choice}}---as certified by running \texttt{\#print axioms} on all 18 theorems in \texttt{lean/AuditAxioms.lean} (3 theorems are literally axiom-free; 15 depend only on \texttt{[propext, Quot.sound]}; note that docstrings in the repository number the five main theorems as Theorems~1--5, corresponding to Theorems~\ref{thm:purity-duality}, \ref{thm:exact-qbr}, \ref{thm:phase-transition}, \ref{thm:nonhermitian}, and~\ref{thm:homogeneous} above):
 {\sloppy
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt]
   \item \emph{Universal all-$n$ Purity--Weight-Enumerator Law (Theorem~\ref{thm:purity-duality}):}
-  the five lemmas {\footnotesize\nolinkurl{purity_weight_enumerator_identity}}, {\footnotesize\nolinkurl{weightPoly_at_one_sub}}, {\footnotesize\nolinkurl{purity_weight_enumerator_eval}}, {\footnotesize\nolinkurl{puritySum_add}}, and {\footnotesize\nolinkurl{purity_bound_universal}} prove by structural induction over all $n \in \N$, all weight tables $W : (\mathrm{Fin}\,n \to \mathrm{Bool}) \to \Z$, and all rational parameters $y = p/q \in [0,1]$ ($0 \le p \le q$) the exact binomial purity identity and the universal purity ceiling $q^n A_\psi(1,p/q) \le (q + (K-1)p)^n$ whenever every partial-trace purity satisfies $\sum_{T\subseteq S} W_T \le K^{|S|}$.
+  the five lemmas {\footnotesize\nolinkurl{purity_weight_enumerator_identity}}, {\footnotesize\nolinkurl{weightPoly_at_one_sub}}, {\footnotesize\nolinkurl{purity_weight_enumerator_eval}}, {\footnotesize\nolinkurl{puritySum_add}}, and {\footnotesize\nolinkurl{purity_bound_universal}} prove by structural induction over all $n \in \N$, all weight tables $W : \mathrm{List}\,\mathrm{Bool} \to \Z$, and all rational parameters $y = p/q \in [0,1]$ ($0 \le p \le q$) the exact binomial purity identity and the universal purity ceiling $q^n A_\psi(1,p/q) \le (q + (K-1)p)^n$ whenever every partial-trace purity satisfies $\sum_{T\subseteq S} W_T \le K^{|S|}$.
   \item \emph{Cauchy--Schwarz equalization and exact subcritical feasibility (Theorems~\ref{thm:purity-duality}--\ref{thm:exact-qbr}):}
   the lemmas {\footnotesize\nolinkurl{cs_equalization_nat}}, {\footnotesize\nolinkurl{subcritical_rn_feasible}} (proving $2 \le K^n$ for all $K \ge 2, n \ge 1$), and {\footnotesize\nolinkurl{qbr_improvement_factor_sq}} (axiom-free certification of $(3\sqrt{3})^2 = 27$ over~\cite[Remark~5.6]{VZ24}).
   \item \emph{Entanglement phase transition and $S_4$ Weingarten algebra (Theorem~\ref{thm:phase-transition}):}
-  the six lemmas {\footnotesize\nolinkurl{parseval_tangency_identity}}, {\footnotesize\nolinkurl{haar_beats_product_at_r1}} (universal all-$K \ge 2$ proof of $(K^{3/2}-1)^2 > (K-1)^2(K+1)$ in integer form), {\footnotesize\nolinkurl{s4_derangement_counts}} (axiom-free certification of $3$ double transpositions and $6$ four-cycles in $S_4$), {\footnotesize\nolinkurl{weingarten_fourth_moment_denom}} (universal all-$D \ge 1$ bound $D(D+1)(D+2)(D+3) > D^2(D+1)^2$), {\footnotesize\nolinkurl{bell_crossover_identity}}, and {\footnotesize\nolinkurl{haar_ratio_upper_core}}.
+  the six lemmas {\footnotesize\nolinkurl{parseval_tangency_identity}}, {\footnotesize\nolinkurl{haar_beats_product_at_r1}} (universal all-$K \ge 2$ cleared-square integer core $4K^3 < (K^2+K)^2$ underlying~\eqref{eq:r1-haar-beats-prod}), {\footnotesize\nolinkurl{s4_derangement_counts}} (axiom-free certification of $3$ double transpositions and $6$ four-cycles in $S_4$), {\footnotesize\nolinkurl{weingarten_fourth_moment_denom}} (universal all-$D \ge 1$ bound $D(D+1)(D+2)(D+3) > D^2(D+1)^2$), {\footnotesize\nolinkurl{bell_crossover_identity}}, and {\footnotesize\nolinkurl{haar_ratio_upper_core}} (certifying $K+1 < K+4$).
   \item \emph{Non-Hermitian collapse and homogeneous separation (Theorems~\ref{thm:nonhermitian}--\ref{thm:homogeneous}):}
   the four lemmas {\footnotesize\nolinkurl{nonhermitian_collapse_qubit_margin}}, {\footnotesize\nolinkurl{nonhermitian_collapse_qudit_margin}}, {\footnotesize\nolinkurl{qubit_hom_strict_tightening}} (axiom-free), and {\footnotesize\nolinkurl{hom_strict_separation_all_K}}.
 \end{itemize}
@@ -851,7 +866,7 @@ The module \texttt{scripts/verify\_zero\_float.py} (enforced by \texttt{tests/te
 
 Our results leave three crisp open problems for future investigation:
 \begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
-  \item \textbf{Exact critical point $r_c(K)$ of the entanglement phase transition.} Theorem~\ref{thm:phase-transition} pins the thermodynamic critical radius $r_c(K)$ to $\bigl[(K+1)^{-1/2}, \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}}\bigr]$ (for qubits, $[0.57735, 0.75242]$) and establishes the exact $r=1$ limit $\lim_{n\to\infty} M_{n,K,\mathcal{B}}(1)^{1/n} = K^{3/2}$. Is $r_c(K) = r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$, or does product-state optimality survive strictly beyond $(K+1)^{-1/2}$? More generally, what is the exact asymptotic growth rate $\lim_{n\to\infty} M_{n,K,\mathcal{B}}(r)^{1/n}$ throughout the intermediate regime $r \in (r_{\mathrm{rig}}(K), 1)$?
+  \item \textbf{Exact critical point $r_c(K,\mathcal{B})$ of the entanglement phase transition.} For every $L_1$-maximal basis $\mathcal{B}$, Theorem~\ref{thm:phase-transition} pins the thermodynamic critical radius $r_c(K,\mathcal{B})$ to $\bigl[(K+1)^{-1/2}, \frac{\sqrt{K+1}+\sqrt{K}}{(1+\sqrt{K})\sqrt{K+1}}\bigr]$ (for qubits, $[0.57735, 0.75242]$) and establishes the exact $r=1$ limit $\lim_{n\to\infty} M_{n,K,\mathcal{B}}(1)^{1/n} = K^{3/2}$. Is $r_c(K,\mathcal{B}) = r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$, or does product-state optimality survive strictly beyond $(K+1)^{-1/2}$? More generally, what is the exact asymptotic growth rate $\lim_{n\to\infty} M_{n,K,\mathcal{B}}(r)^{1/n}$ throughout the intermediate regime $r \in (r_{\mathrm{rig}}(K), 1)$?
   \item \textbf{Exact constant for homogeneous quantum observables.} Theorem~\ref{thm:homogeneous}(c) narrows $\sqrt{\frac{n}{\ln n}}\,\qBr_{n,2,\Pauli}(\mathrm{hom})$ to $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$. Does the limit exist and equal $\frac{1}{\sqrt{3}}$, or does the exponential growth of $\BH_{M_2,\Pauli}^{=d}$~\cite{Slote26} force $\limsup < \frac{1}{\sqrt{3}}$?
   \item \textbf{Exact quantum Boolean radius of the fixed Gell--Mann basis $\GM(K)$ for $K \ge 3$ and $n \ge 2$.} For $n = 1$, Theorem~\ref{thm:purity-duality}(a)(iii) directly gives $\qBr_{1,K,\mathcal{B}}(\mathrm{all}) = 1/L_1(\mathcal{B})$ for every basis $\mathcal{B}$. For $n \ge 2$ and $K \ge 3$, Theorem~\ref{thm:exact-qbr}(a) brackets $\qBr_{n,K,\GM}(\mathrm{all})$ within $<10\%$ for small $K$; determining whether product states remain optimal in $\GM(K)$ at $r = (2^{1/n}-1)/L_1(\GM(K))$ would establish exact closed-form formulas for fixed $\GM(K)$ at all $n \ge 2$.
 \end{enumerate}
