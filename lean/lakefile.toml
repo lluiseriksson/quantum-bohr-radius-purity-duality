@@ -1,0 +1,7 @@
+name = "QuantumBohr"
+version = "0.1.0"
+defaultTargets = ["QuantumBohr"]
+
+[[lean_lib]]
+name = "QuantumBohr"
+moreLeanArgs = ["-DwarningAsError=true"]

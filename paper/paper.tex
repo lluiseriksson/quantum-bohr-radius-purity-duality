@@ -1,0 +1,948 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\GM}{\mathrm{GM}}
+\newcommand{\Br}{\mathrm{Br}}
+\newcommand{\qBr}{\mathrm{qBr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Haar}{\mathrm{Haar}}
+\newcommand{\Pauli}{\mathrm{Pauli}}
+
+\title{\textbf{Exact Quantum Boolean and Bohr Radii of Qudit Matrix Algebras: The Purity--Weight-Enumerator Law, Entanglement Phase Transitions, Non-Hermitian Collapse, and Strict Quantum--Classical Separation}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact quantum Boolean radius of the $n$-qubit matrix algebra $M_2(\C)^{\otimes n}$ and establish a comprehensive theory of quantum Bohr radii for general $n$-qudit matrix algebras $M_K(\C)^{\otimes n}$ ($K \ge 2$) in arbitrary Hermitian trace-orthonormal bases $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$, resolving the open questions raised by Volberg and Zhang (\emph{Math.\ Ann.}~389 (2024), Section~5).
+First, we prove an exact $S_1$--$S_\infty$ pure-state duality characterizing the quantum Boolean radius via rank-$1$ reflections $I - 2|\psi\rangle\langle\psi|$, together with a three-line universal \emph{Purity--Weight-Enumerator Law} (Theorem~\ref{thm:purity-duality}): for every pure state $|\psi\rangle \in (\C^K)^{\otimes n}$ and every $y \in [0,1]$,
+\[
+  A_\psi(1,y) \;:=\; \sum_{\alpha} y^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|^2
+  \;=\; \sum_{S \subseteq [n]} y^{|S|}(1-y)^{n-|S|} K^{|S|}\Tr(\rho_S^2)
+  \;\le\; \bigl(1 + (K-1)y\bigr)^n,
+\]
+with equality for $y \in (0,1)$ if and only if $|\psi\rangle$ is a product state. Equalized weighted Cauchy--Schwarz at $c = \sqrt{K+1}$ yields the universal ceiling $\sum_\alpha r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle| \le (1 + (K-1)\sqrt{K+1}\,r)^n$ for every $r \in [0,(K+1)^{-1/2}]$.
+Second, this ceiling yields the \emph{exact closed-form} $n$-qubit quantum Boolean radius (Theorem~\ref{thm:exact-qbr}):
+\[
+  \qBr_{n,2,\Pauli}(\mathrm{all}) \;=\; \frac{2^{1/n}-1}{\sqrt{3}} \qquad (\forall\, n \ge 1),
+  \qquad \lim_{n\to\infty} n\,\qBr_{n,2,\Pauli}(\mathrm{all}) \;=\; \frac{\ln 2}{\sqrt{3}},
+\]
+closing the $9\times$ interval $\bigl[\frac{2^{1/n}-1}{9}, 2^{1/n}-1\bigr]$ of Volberg--Zhang~\cite[Remark~5.6]{VZ24} completely ($3\sqrt{3} \approx 5.196\times$ sharper lower bound) and proving a strict $\frac{1}{\sqrt{3}}$ quantum--classical separation against the classical Boolean radius $2^{1/n}-1$ of Defant--Masty{\l}o--P\'erez~\cite{DMP18}. For general qudits $K \ge 2$, we prove $\inf_{\mathcal{B}}\qBr_{n,K,\mathcal{B}}(\mathrm{all}) = \frac{2^{1/n}-1}{(K-1)\sqrt{K+1}}$ via an explicit real orthogonal Householder basis rotation.
+Third, we uncover a sharp \emph{entanglement phase transition} in the locality-weighted Pauli/qudit $\ell_1$-norm (Theorem~\ref{thm:phase-transition}): for $r \le r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$, product states are globally optimal (and the purity ceiling is tangent to the global Parseval ceiling via $K(1+(K^2-1)r^2) - (1+(K-1)\sqrt{K+1}\,r)^2 = (K-1)(\sqrt{K+1}\,r-1)^2$), whereas for all $r > r_{\Haar}(K) := \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}}$ (in particular at $r=1$, corresponding to stabilizer R\'enyi-$\frac{1}{2}$ magic), Haar-random entangled states beat every product state exponentially, proved non-asymptotically via exact $S_4$ Weingarten fourth moments and complemented by an explicit $2$-qubit rotated-Bell crossover at $r > \sqrt{3}$.
+Fourth, resolving~\cite[Remark~5.4]{VZ24}, we prove that dropping Hermiticity collapses the complex quantum Boolean radius identically to $\qBr_{n,K,\mathcal{B}}^{\C}(\mathrm{all}) = 0$, while the non-Hermitian $\ell_2$-Bohr radius and centered ($\hat{A}_0=0$) complex radius remain strictly positive of order $\Omega\bigl(\sqrt{(2^{1/n}-1)/(K^2-1)}\bigr)$, attaining exact equality $1/\sqrt{3}$ at $n=1, K=2$ (Theorem~\ref{thm:nonhermitian}).
+Fifth, combining Matrix Rademacher concentration with the basis-invariant identity $\sum_{a=1}^{K^2-1} E_a^2 = (K^2-1)I_K$ and noncommutative Bohnenblust--Hille bounds, we prove strict quantum--classical separation for homogeneous observables across all $K \ge 2$ and all bases $\mathcal{B}$ (Theorem~\ref{thm:homogeneous}):
+\begin{multline*}
+  \frac{1}{B(K,\mathcal{B})\sqrt{K^2-1}}
+  \;\le\; \liminf_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom}) \\
+  \;\le\; \limsup_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom})
+  \;\le\; \frac{1}{\sqrt{K^2-1}} \;<\; 1,
+\end{multline*}
+tightening Volberg--Zhang~\cite[Theorem~5.5]{VZ24} for qubits from $\bigl[\frac{1}{3\sqrt{3}}, 1\bigr]$ to $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$ from both sides ($3\times$ tighter ratio).
+All universal discrete, algebraic, and combinatorial pillars are formally verified in standalone Mathlib-free Lean~4.36.0 (18 theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice}) alongside an AST-audited zero-float SymPy verification suite.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Quantum Bohr radius, quantum Boolean cube, qudit matrix algebras, Shor--Laflamme weight enumerator, purity inequality, entanglement phase transition, Weingarten calculus, stabilizer R\'enyi entropy, noncommutative Bohnenblust--Hille inequality.
+
+\noindent\textbf{MSC 2020:} 47A30, 46L52, 81P45, 43A25, 06E30.
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+A century after Harald Bohr's celebrated power-series inequality~\cite{Boh14}---asserting that every bounded holomorphic function $f(z) = \sum_{k=0}^\infty c_k z^k$ on the unit disc satisfies $\sum_{k=0}^\infty |c_k| r^k \le \|f\|_\infty$ for all $r \le \frac{1}{3}$, with $\frac{1}{3}$ sharp---multidimensional Bohr radii on the polydisc $\mathbb{D}^n$ have become a central bridge between functional analysis, harmonic analysis, and Bohnenblust--Hille inequalities~\cite{BK97,DFOC11,BPSS14}. For the $n$-dimensional Boolean cube $\{-1,1\}^n$, Defant, Masty{\l}o, and P\'erez~\cite{DMP18} introduced the \emph{Boolean radius} $\Br_n(\mathcal{F})$ of a class $\mathcal{F}$ of real-valued Boolean functions $f(x) = \sum_{S\subseteq [n]}\hat{f}(S)\chi_S(x)$ as the supremum of $r \ge 0$ such that
+\[
+  \sum_{S\subseteq [n]} |\hat{f}(S)|\, r^{|S|} \;\le\; \|f\|_\infty
+  \qquad \forall\, f \in \mathcal{F}.
+\]
+They determined the exact classical Boolean radius for all Boolean functions, $\Br_n(\mathrm{all}) = 2^{1/n} - 1$ for every $n \ge 1$~\cite[Theorem~1.1]{DMP18}, and proved that homogeneous Boolean functions obey the sharp asymptotic law $\lim_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\Br_n(\mathrm{hom}) = 1$~\cite[Theorem~1.2]{DMP18} (built on subexponential Boolean Bohnenblust--Hille inequalities~\cite{DMP19}).
+
+Motivated by quantum Boolean analysis~\cite{MO10} and learning low-degree quantum observables~\cite{HCP23,RWZ24}, Volberg and Zhang~\cite[Section~5]{VZ24} introduced the \emph{quantum Boolean radius} $\qBr_n(\mathcal{F}_n^q)$ for self-adjoint operators $A \in M_2(\C)^{\otimes n}$ expanded in the $n$-qubit Pauli basis. By embedding classical Boolean functions as diagonal Pauli operators and reducing quantum observables to $3n$-variable classical Boolean functions, they established~\cite[Theorem~5.5]{VZ24}
+\begin{equation}\label{eq:vz-thm55}
+  \frac{1}{3}\,\Br_{3n}(\mathcal{F}_{3n}) \;\le\; \qBr_n(\mathcal{F}_n^q) \;\le\; \Br_n(\mathcal{F}_n)
+\end{equation}
+for each of the four classes $\mathrm{all}$, $\mathrm{hom}$, $(=d)$, and $(\le d)$. In particular, for the class of all self-adjoint $n$-qubit observables, Volberg and Zhang sharpened~\eqref{eq:vz-thm55} in~\cite[Remark~5.6]{VZ24} to the $9\times$ bracket
+\begin{equation}\label{eq:vz-rem56}
+  \frac{2^{1/n}-1}{9} \;\le\; \qBr_{n,2,\Pauli}(\mathrm{all}) \;\le\; 2^{1/n}-1,
+\end{equation}
+and for homogeneous $n$-qubit observables~\eqref{eq:vz-thm55} together with~\cite[Theorem~1.2]{DMP18} gave
+\begin{equation}\label{eq:vz-hom-bracket}
+  \frac{1}{3\sqrt{3}} \;\le\; \liminf_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,2,\Pauli}(\mathrm{hom})
+  \;\le\; \limsup_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,2,\Pauli}(\mathrm{hom}) \;\le\; 1.
+\end{equation}
+Furthermore, in~\cite[Remark~5.4]{VZ24}, Volberg and Zhang explicitly left open the behavior of the quantum Boolean radius for \emph{non-self-adjoint} (complex) operators $A \in M_2(\C)^{\otimes n}$, and subsequent extensions of noncommutative Bohnenblust--Hille theory to arbitrary $K$-level qudit matrix algebras $M_K(\C)^{\otimes n}$~\cite{SVZ24,BSVZ26,Slote26,Eri26} left the qudit quantum Bohr radii completely unexplored.
+
+Notice a striking structural question left open by~\eqref{eq:vz-rem56} and~\eqref{eq:vz-hom-bracket}: in both cases, the upper bound equals the classical Boolean radius, so~\eqref{eq:vz-thm55} does not even decide whether the quantum Boolean radius is \emph{strictly smaller} than the classical Boolean radius.
+
+\subsection{Main Results}
+
+In this paper we resolve all of these questions for arbitrary local dimension $K \ge 2$, arbitrary system size $n \ge 1$, and arbitrary Hermitian trace-orthonormal bases $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ of $M_K(\C)$. Our five main theorems establish an exact bridge between Bohr's inequality, reduced-state purities, quantum weight enumerators~\cite{SL97}, stabilizer R\'enyi magic~\cite{LOH22}, and noncommutative Bohnenblust--Hille theory:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+  \item \textbf{Pure-State Duality and the Purity--Weight-Enumerator Law (Theorem~\ref{thm:purity-duality}).}
+  Via exact $S_1$--$S_\infty$ Schatten duality for traceless perturbations of the identity, we show that $\sum_\alpha |\hat{A}_\alpha| r^{|\alpha|} \le \|A\|_\op$ holds for all Hermitian $A \in M_K(\C)^{\otimes n}$ if and only if
+  \[
+    \sup_{\|\psi\|_2 = 1} \sum_{\alpha \ne 0} r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle| \;\le\; 1,
+  \]
+  extremized by rank-$1$ reflections $A_\psi = I - 2|\psi\rangle\langle\psi|$.
+  To control this pure-state supremum without losing to entangled states, we prove a three-line universal \emph{Purity--Weight-Enumerator Law} valid for every $K \ge 2$, $n \ge 1$, and Hermitian trace-orthonormal basis $\mathcal{B}$: for every pure state $|\psi\rangle \in (\C^K)^{\otimes n}$ with marginals $\rho_S = \Tr_{[n]\setminus S}(|\psi\rangle\langle\psi|)$ and every $y \in [0,1]$,
+  \[
+    A_\psi(1,y) \;:=\; \sum_{\alpha} y^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|^2
+    \;=\; \sum_{S\subseteq [n]} y^{|S|}(1-y)^{n-|S|} K^{|S|}\Tr(\rho_S^2)
+    \;\le\; \bigl(1 + (K-1)y\bigr)^n,
+  \]
+  with equality for any $y \in (0,1)$ \emph{if and only if} $|\psi\rangle$ is a product state. Equalizing a weighted Cauchy--Schwarz inequality at $c = \sqrt{K+1}$ yields the universal subcritical product-state ceiling
+  \[
+    \sum_{\alpha} r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle| \;\le\; \Bigl(1 + (K-1)\sqrt{K+1}\,r\Bigr)^n
+    \qquad \forall\, r \in \bigl[0,(K+1)^{-1/2}\bigr].
+  \]
+
+  \item \textbf{Exact Closed-Form Quantum Boolean Radius (Theorem~\ref{thm:exact-qbr}).}
+  Evaluating the subcritical ceiling at $r_{n,K} := \frac{2^{1/n}-1}{(K-1)\sqrt{K+1}}$ (which always satisfies $r_{n,K} \le (K+1)^{-1/2}$ because $2 \le K^n$) yields $\qBr_{n,K,\mathcal{B}}(\mathrm{all}) \ge r_{n,K}$ universally. For $K=2$ in the Pauli basis, tensor powers of the single-qubit Clifford magic state $\rho_{\mathrm{magic}} = \frac{1}{2}\bigl(I + \frac{X+Y+Z}{\sqrt{3}}\bigr)$ saturate the bound identically, yielding the \emph{exact formula}
+  \[
+    \qBr_{n,2,\Pauli}(\mathrm{all}) \;=\; \frac{2^{1/n}-1}{\sqrt{3}} \qquad (\forall\, n \ge 1),
+    \qquad \lim_{n\to\infty} n\,\qBr_{n,2,\Pauli}(\mathrm{all}) \;=\; \frac{\ln 2}{\sqrt{3}}.
+  \]
+  This completely closes~\eqref{eq:vz-rem56} (improving the lower bound of~\cite[Remark~5.6]{VZ24} by $3\sqrt{3} \approx 5.196\times$) and proves an exact $\frac{1}{\sqrt{3}}$ quantum--classical separation against $\Br_n(\mathrm{all}) = 2^{1/n}-1$. For arbitrary $K \ge 2$, an explicit real orthogonal Householder rotation in $O(K^2-1)$ produces a Hermitian trace-orthonormal basis $\mathcal{B}_*$ achieving exact equality $\inf_{\mathcal{B}} \qBr_{n,K,\mathcal{B}}(\mathrm{all}) = \frac{2^{1/n}-1}{(K-1)\sqrt{K+1}}$ for all $n \ge 1, K \ge 2$.
+
+  \item \textbf{Subcritical vs.\ Supercritical Entanglement Phase Transition (Theorem~\ref{thm:phase-transition}).}
+  Consider $M_{n,K,\mathcal{B}}(r) := \sup_{\|\psi\|_2=1}\sum_\alpha r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|$. While $r \le r_{\mathrm{rig}}(K) := (K+1)^{-1/2}$ exhibits exact \emph{product-state rigidity} (with exact Parseval tangency $K(1+(K^2-1)r^2) - (1+(K-1)\sqrt{K+1}\,r)^2 = (K-1)(\sqrt{K+1}\,r-1)^2$), we prove that for every $r > r_{\Haar}(K) := \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}} \in [1.3032\ldots, 2)\,r_{\mathrm{rig}}(K)$---and in particular at $r = 1$ for \emph{all} $K \ge 2$, corresponding for $K=2$ to the stabilizer R\'enyi-$\frac{1}{2}$ entropy~\cite{LOH22}---Haar-random entangled states beat the product-state ceiling by an \emph{exponential factor} $\bigl(\frac{1+(K^2-1)r}{\sqrt{K}(1+(K-1)\sqrt{K+1}\,r)}\bigr)^n$. Our proof is fully non-asymptotic for every $K \ge 2$ and every basis $\mathcal{B}$, via the exact $S_4$ Weingarten fourth-moment formula $\E_{\Haar}[\langle\psi|E_\alpha|\psi\rangle^4] = \frac{3D^2+6\Tr(E_\alpha^4)}{D(D+1)(D+2)(D+3)} < \frac{9}{(D+1)^2}$ ($D = K^n$), complemented at $K=2$ by the exact Beta moment $2^{1-2^n}\binom{2^n-1}{2^{n-1}}$ and an explicit $n=2$ rotated-Bell crossover $1 + 5r^2 > (1+\sqrt{3}\,r)^2 \iff r > \sqrt{3}$.
+
+  \item \textbf{Non-Hermitian Collapse, $\ell_2$-Bohr Radius, and Centered Operators (Theorem~\ref{thm:nonhermitian}).}
+  Resolving~\cite[Remark~5.4]{VZ24}, we show that for non-Hermitian operators $A \in M_K(\C)^{\otimes n}$ (and equally for complex-valued Boolean functions $f:\{-1,1\}^n\to\C$), the standard Bohr radius collapses identically: $\qBr_{n,K,\mathcal{B}}^{\C}(\mathrm{all}) = 0$ for all $n \ge 1, K \ge 2$, witnessed by $A_\varepsilon = I + i\varepsilon (E_1 \otimes I^{\otimes(n-1)})$. By contrast, the natural non-Hermitian $\ell_2$-Bohr radius ($|\hat{A}_0|^2 + (\sum_{\alpha\ne 0}|\hat{A}_\alpha|r^{|\alpha|})^2 \le \|A\|_\op^2$) and the centered ($\hat{A}_0=0$) complex Bohr radius both satisfy $\ge \sqrt{\frac{2^{1/n}-1}{K^2-1}}$, with exact equality $\qBr_{1,2,\Pauli}^{(2)}(\mathrm{all}) = \qBr_{1,2,\Pauli}^{\C,0}(\mathrm{all}) = \frac{1}{\sqrt{3}}$ at $n=1, K=2$.
+
+  \item \textbf{Strict Quantum--Classical Separation for Homogeneous Observables (Theorem~\ref{thm:homogeneous}).}
+  Combining the basis-invariant identity $\sum_{a=1}^{K^2-1} E_a^2 = (K^2-1)I_K$ with Matrix Rademacher concentration~\cite{Tro12} at degree $d = \lfloor\ln n\rfloor$ (where Stirling's $e^{-1/2}$ cancels $n^{1/(2d)} \to e^{1/2}$ identically) and noncommutative Bohnenblust--Hille bounds, we prove for all $K \ge 2$ and every Hermitian trace-orthonormal basis $\mathcal{B}$:
+  \begin{multline*}
+    \frac{1}{B(K,\mathcal{B})\sqrt{K^2-1}}
+    \;\le\; \liminf_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom}) \\
+    \;\le\; \limsup_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom})
+    \;\le\; \frac{1}{\sqrt{K^2-1}} \;<\; 1.
+  \end{multline*}
+  For qubits ($K=2$, Pauli), a self-contained six-line random-axis coloring gives $B(2,\Pauli) \le \sqrt{3}$, tightening~\eqref{eq:vz-hom-bracket} from $\bigl[\frac{1}{3\sqrt{3}}, 1\bigr]$ to $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$ ($3\times$ sharper ratio) and proving strict quantum--classical separation $< 1$. We also obtain two-sided fixed-degree bounds $\qBr_{n,K,\mathcal{B}}(=d) = \Theta_{K,d}(n^{-\frac{d-1}{2d}})$ and exact degree-$1$ evaluations $\qBr_{n,2,\Pauli}(=1) = \qBr_{n,2,\Pauli}(\le 1) = \frac{1}{\sqrt{3}}$ for all $n \ge 1$.
+\end{enumerate}
+
+%======================================================================
+\section{Notation and Preliminaries}\label{sec:prelim}
+%======================================================================
+
+Fix a local Hilbert space dimension $K \ge 2$ and system size $n \ge 1$, and write $D := K^n$ and $[n] := \{1,\dots,n\}$. Endow $M_K(\C)^{\otimes n} \cong M_D(\C)$ with the operator norm $\|A\|_\op := \sup_{\|\psi\|_2=1}\|A\psi\|_2$, the Schatten $1$-norm $\|X\|_{S_1} := \Tr\sqrt{X^\dagger X}$, and the normalized Hilbert--Schmidt inner product $\langle X, Y\rangle := D^{-1}\Tr(X^\dagger Y)$.
+
+\begin{definition}[Hermitian Trace-Orthonormal Basis and Quantum Fourier Expansion]\label{def:basis}
+A \emph{Hermitian trace-orthonormal basis} of $M_K(\C)$ is a basis $\mathcal{B} = \{E_0, E_1, \dots, E_{K^2-1}\} \subset M_K(\C)$ such that $E_0 = I_K$, $E_a^\dagger = E_a$ for all $0 \le a \le K^2-1$, and $\frac{1}{K}\Tr(E_a E_b) = \delta_{ab}$. In particular, $\Tr(E_a) = 0$ and $\Tr(E_a^2) = K$ for all $1 \le a \le K^2-1$.
+For each multi-index $\alpha = (\alpha_1,\dots,\alpha_n) \in \{0,\dots,K^2-1\}^n$, set
+\[
+  E_\alpha \;:=\; E_{\alpha_1} \otimes \cdots \otimes E_{\alpha_n},
+  \qquad \supp(\alpha) \;:=\; \{j \in [n] : \alpha_j \ne 0\},
+  \qquad |\alpha| \;:=\; |\supp(\alpha)|.
+\]
+Every operator $A \in M_K(\C)^{\otimes n}$ admits the unique expansion
+\[
+  A \;=\; \sum_{\alpha \in \{0,\dots,K^2-1\}^n} \hat{A}_\alpha E_\alpha,
+  \qquad \hat{A}_\alpha \;=\; \frac{1}{K^n}\Tr(A E_\alpha),
+\]
+with Parseval identity $\sum_\alpha |\hat{A}_\alpha|^2 = K^{-n}\Tr(A^\dagger A) \le \|A\|_\op^2$. If $A = A^\dagger$, then $\hat{A}_\alpha \in \R$ for all $\alpha$. For $K=2$, the standard Pauli basis is $\Pauli = \{I_2, X, Y, Z\}$; for general $K \ge 2$, the generalized Gell--Mann basis $\GM(K)$ consists of $I_K$, symmetric/antisymmetric off-diagonal blocks $\sqrt{K/2}(|j\rangle\langle k|+|k\rangle\langle j|)$, $\sqrt{K/2}(-i|j\rangle\langle k|+i|k\rangle\langle j|)$ ($0 \le j < k < K$), and traceless diagonal Cartan matrices $\sqrt{\frac{K}{m(m+1)}}\bigl(\sum_{j=0}^{m-1}|j\rangle\langle j| - m|m\rangle\langle m|\bigr)$ ($1 \le m \le K-1$).
+\end{definition}
+
+\begin{definition}[Quantum Boolean and Bohr Radii]\label{def:qbr}
+For any nonempty class $\mathcal{C} \subseteq M_K(\C)^{\otimes n}$ of operators, its \emph{quantum Boolean (Bohr) radius} relative to $\mathcal{B}$ is
+\[
+  \qBr_{n,K,\mathcal{B}}(\mathcal{C})
+  \;:=\; \sup\Bigl\{ r \ge 0 : \sum_{\alpha} |\hat{A}_\alpha|\, r^{|\alpha|} \le \|A\|_\op \quad \forall\, A \in \mathcal{C} \Bigr\}.
+\]
+Following~\cite[Section~5]{VZ24}, we write $\mathcal{C} \in \{\mathrm{all}, \mathrm{hom}, (=d), (\le d)\}$ for the four classes of \emph{self-adjoint} ($A = A^\dagger$) operators in $M_K(\C)^{\otimes n}$ that are, respectively: arbitrary self-adjoint; homogeneous of some degree $d \in \{1,\dots,n\}$ ($\hat{A}_\alpha = 0$ for $|\alpha| \ne d$); homogeneous of fixed degree $d$; or of Hamming degree at most $d$ ($\hat{A}_\alpha = 0$ for $|\alpha| > d$). We write $\qBr_{n,K,\mathcal{B}}^{\C}(\mathrm{all})$ when self-adjointness is dropped, and $\qBr_{n,K,\mathcal{B}}^{\C,0}(\mathrm{all})$ for all (possibly non-Hermitian) operators with $\hat{A}_0 = 0$.
+\end{definition}
+
+Note that $\qBr_{n,K,\mathcal{B}}(\mathrm{hom}) = \min_{1 \le d \le n} \qBr_{n,K,\mathcal{B}}(=d)$ (for $d=0$, $A = cI$ trivially satisfies $|c| \le |c|$ for all $r \ge 0$). Also, since every basis $\mathcal{B}$ contains $I_K$ and $\mathcal{B}\setminus\{I_K\}$ spans the $(K^2-1)$-dimensional real Hilbert space of traceless Hermitian $K\times K$ matrices, any two Hermitian trace-orthonormal bases $\mathcal{B}, \mathcal{B}'$ are related by a unique real orthogonal matrix $Q \in O(K^2-1)$ acting via $E'_a = \sum_{b=1}^{K^2-1} Q_{ab} E_b$.
+
+%======================================================================
+\section{Pure-State Duality and the Purity--Weight-Enumerator Law}\label{sec:purity}
+%======================================================================
+
+We now establish the central structural engine of the paper.
+
+\begin{theorem}[Pure-State Duality, Purity--Weight-Enumerator Law, and Subcritical Ceiling]\label{thm:purity-duality}
+Let $K \ge 2$, $n \ge 1$, $D = K^n$, and let $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ be any Hermitian trace-orthonormal basis of $M_K(\C)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=4pt]
+  \item \emph{(Exact Pure-State Duality.)} For every $r \ge 0$, the following three conditions are equivalent:
+  \begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+    \item $\sum_\alpha |\hat{A}_\alpha|\, r^{|\alpha|} \le \|A\|_\op$ for all self-adjoint $A \in M_K(\C)^{\otimes n}$;
+    \item $\sum_\alpha |\hat{A}_{\psi,\alpha}|\, r^{|\alpha|} \le 1$ for all rank-$1$ reflections $A_\psi = I_D - 2|\psi\rangle\langle\psi|$ ($\|\psi\|_2 = 1$);
+    \item $\sup_{\|\psi\|_2=1} \sum_{\alpha \ne 0} r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle| \le 1$.
+  \end{enumerate}
+  \item \emph{(Universal Purity--Weight-Enumerator Law.)} For every pure state $|\psi\rangle \in (\C^K)^{\otimes n}$ with density matrix $\rho = |\psi\rangle\langle\psi|$ and reduced states $\rho_S := \Tr_{[n]\setminus S}(\rho)$ ($S \subseteq [n]$), define the weight enumerator polynomial
+  \[
+    A_\psi(1,y) \;:=\; \sum_{\alpha \in \{0,\dots,K^2-1\}^n} y^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|^2.
+  \]
+  Then for every $y \in \R$,
+  \begin{equation}\label{eq:purity-law}
+    A_\psi(1,y) \;=\; \sum_{S \subseteq [n]} y^{|S|}(1-y)^{n-|S|} K^{|S|}\Tr(\rho_S^2).
+  \end{equation}
+  In particular, for every $y \in [0,1]$,
+  \begin{equation}\label{eq:purity-bound}
+    A_\psi(1,y) \;\le\; \bigl(1 + (K-1)y\bigr)^n,
+  \end{equation}
+  and for any fixed $y \in (0,1)$, equality holds in~\eqref{eq:purity-bound} if and only if $|\psi\rangle$ is a product state $\bigotimes_{j=1}^n |\phi_j\rangle$.
+  \item \emph{(Subcritical Product-State Ceiling.)} For every $r \in \bigl[0,(K+1)^{-1/2}\bigr]$ and every pure state $|\psi\rangle \in (\C^K)^{\otimes n}$,
+  \begin{equation}\label{eq:subcritical-ceiling}
+    \sum_{\alpha \in \{0,\dots,K^2-1\}^n} r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|
+    \;\le\; \Bigl(1 + (K-1)\sqrt{K+1}\,r\Bigr)^n.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Clearly (i) $\Rightarrow$ (ii) because $A_\psi = I_D - 2|\psi\rangle\langle\psi|$ is self-adjoint with eigenvalues $\{-1, +1,\dots,+1\}$, hence $\|A_\psi\|_\op = 1$ (since $D = K^n \ge 2$). Moreover, $\hat{A}_{\psi,0} = D^{-1}\Tr(I_D - 2|\psi\rangle\langle\psi|) = 1 - \frac{2}{D} \ge 0$ and $\hat{A}_{\psi,\alpha} = -\frac{2}{D}\langle\psi|E_\alpha|\psi\rangle$ for $\alpha \ne 0$, whence
+\[
+  \sum_\alpha |\hat{A}_{\psi,\alpha}|\,r^{|\alpha|}
+  \;=\; 1 - \frac{2}{D} + \frac{2}{D}\sum_{\alpha \ne 0} r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|
+  \;=\; 1 + \frac{2}{D}\!\left(\sum_{\alpha \ne 0} r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle| - 1\right).
+\]
+This immediately proves (ii) $\Leftrightarrow$ (iii).
+
+To show (iii) $\Rightarrow$ (i), fix any self-adjoint $A \in M_K(\C)^{\otimes n}$ with $\|A\|_\op \le 1$. Since $\hat{A}_\alpha \in \R$ for all $\alpha$, by replacing $A$ with $-A$ if necessary we may assume $\hat{A}_0 \ge 0$, and there exist signs $\epsilon_\alpha \in \{-1,1\}$ ($\alpha \ne 0$) such that
+\[
+  \sum_\alpha |\hat{A}_\alpha|\, r^{|\alpha|}
+  \;=\; \frac{1}{D}\Tr\bigl(A(I_D + H_\epsilon)\bigr),
+  \qquad H_\epsilon \;:=\; \sum_{\alpha \ne 0} \epsilon_\alpha r^{|\alpha|} E_\alpha.
+\]
+Here $H_\epsilon$ is self-adjoint and traceless ($\Tr(H_\epsilon) = 0$). By the variational characterization of the operator norm of a Hermitian matrix,
+\[
+  \|H_\epsilon\|_\op
+  \;=\; \sup_{\|\psi\|_2 = 1} |\langle\psi|H_\epsilon|\psi\rangle|
+  \;\le\; \sup_{\|\psi\|_2 = 1} \sum_{\alpha \ne 0} r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|
+  \;\le\; 1
+\]
+under assumption (iii). Therefore $X_\epsilon := I_D + H_\epsilon \succeq 0$ is positive semidefinite! Consequently, its Schatten $1$-norm equals its trace:
+\[
+  \|X_\epsilon\|_{S_1} \;=\; \Tr(I_D + H_\epsilon) \;=\; D + 0 \;=\; D.
+\]
+By Schatten $S_1$--$S_\infty$ duality, $\frac{1}{D}\Tr(A X_\epsilon) \le \frac{1}{D}\|A\|_\op \|X_\epsilon\|_{S_1} \le 1$, establishing (i).
+
+\medskip
+\noindent\emph{Part (b).} For each $T \subseteq [n]$, define the support weight $W_T(\psi) := \sum_{\supp(\alpha)=T} |\langle\psi|E_\alpha|\psi\rangle|^2$. Expanding $\rho = |\psi\rangle\langle\psi| = K^{-n}\sum_\alpha \langle\psi|E_\alpha|\psi\rangle E_\alpha$ and taking the partial trace over $[n]\setminus S$ using $\Tr(E_a) = K\delta_{a,0}$, only terms with $\supp(\alpha) \subseteq S$ survive, each multiplied by $K^{n-|S|}$:
+\[
+  \rho_S \;=\; \Tr_{[n]\setminus S}(\rho) \;=\; \frac{1}{K^{|S|}}\sum_{\supp(\alpha)\subseteq S} \langle\psi|E_\alpha|\psi\rangle\, E_{\alpha|_S},
+\]
+where $\{K^{-|S|/2} E_{\alpha|_S}\}$ is Hilbert--Schmidt orthonormal on $M_K(\C)^{\otimes |S|}$. By Parseval's identity on $M_K(\C)^{\otimes |S|}$,
+\begin{equation}\label{eq:partial-trace-parseval}
+  \sum_{T \subseteq S} W_T(\psi)
+  \;=\; \sum_{\supp(\alpha)\subseteq S} |\langle\psi|E_\alpha|\psi\rangle|^2
+  \;=\; K^{|S|}\Tr(\rho_S^2) \qquad (\forall\, S \subseteq [n]).
+\end{equation}
+Now substitute~\eqref{eq:partial-trace-parseval} into the right-hand side of~\eqref{eq:purity-law} and reverse the order of summation:
+\begin{align*}
+  \sum_{S\subseteq [n]} y^{|S|}(1-y)^{n-|S|} K^{|S|}\Tr(\rho_S^2)
+  &\;=\; \sum_{S\subseteq [n]} y^{|S|}(1-y)^{n-|S|} \sum_{T\subseteq S} W_T(\psi) \\
+  &\;=\; \sum_{T\subseteq [n]} W_T(\psi)\, y^{|T|} \sum_{U \subseteq [n]\setminus T} y^{|U|}(1-y)^{n-|T|-|U|} \\
+  &\;=\; \sum_{T\subseteq [n]} W_T(\psi)\, y^{|T|} \;=\; A_\psi(1,y),
+\end{align*}
+since $\sum_{U \subseteq [n]\setminus T} y^{|U|}(1-y)^{n-|T|-|U|} = (y + (1-y))^{n-|T|} = 1$ identically for all $y \in \R$. This proves~\eqref{eq:purity-law}.
+
+When $y \in [0,1]$, every coefficient $y^{|S|}(1-y)^{n-|S|} K^{|S|} \ge 0$, and every reduced density matrix satisfies $\rho_S \succeq 0$ and $\Tr(\rho_S) = 1$, hence $\Tr(\rho_S^2) \le (\Tr\rho_S)^2 = 1$. Therefore
+\[
+  A_\psi(1,y) \;\le\; \sum_{S\subseteq [n]} (Ky)^{|S|}(1-y)^{n-|S|}
+  \;=\; \bigl((1-y) + Ky\bigr)^n \;=\; \bigl(1 + (K-1)y\bigr)^n,
+\]
+proving~\eqref{eq:purity-bound}. For $y \in (0,1)$, every weight $y^{|S|}(1-y)^{n-|S|}K^{|S|}$ is strictly positive, so equality holds if and only if $\Tr(\rho_S^2) = 1$ for all $S \subseteq [n]$. In particular, $\Tr(\rho_{\{j\}}^2) = 1$ for every singleton $S = \{j\}$, meaning each single-qudit reduced state is pure ($\rho_{\{j\}} = |\phi_j\rangle\langle\phi_j|$). By the Schmidt decomposition across each cut $\{j\} : [n]\setminus\{j\}$, a pure state whose single-site marginals are all pure is necessarily a product state $|\psi\rangle = \bigotimes_{j=1}^n |\phi_j\rangle$ (up to global phase). Conversely, every product state has $\Tr(\rho_S^2) = 1$ for all $S$, attaining equality in~\eqref{eq:purity-bound}.
+
+\medskip
+\noindent\emph{Part (c).} The case $r = 0$ is trivial ($1 \le 1$). For $r \in (0,(K+1)^{-1/2}]$, set $c := \sqrt{K+1}$ and $y := cr \in (0,1]$. Applying Cauchy--Schwarz across all $\alpha \in \{0,\dots,K^2-1\}^n$ and invoking~\eqref{eq:purity-bound} yields
+\begin{align*}
+  \sum_\alpha r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|
+  &\;=\; \sum_\alpha \left(\frac{r}{c}\right)^{|\alpha|/2}\cdot \Bigl((cr)^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|^2\Bigr)^{1/2} \\
+  &\;\le\; \left(\sum_\alpha \left(\frac{r}{c}\right)^{|\alpha|}\right)^{1/2} \bigl(A_\psi(1,cr)\bigr)^{1/2} \\
+  &\;\le\; \left(1 + (K^2-1)\frac{r}{c}\right)^{n/2}\bigl(1 + (K-1)cr\bigr)^{n/2} \\
+  &\;=\; \Bigl(1 + (K-1)\sqrt{K+1}\,r\Bigr)^n,
+\end{align*}
+since $\frac{K^2-1}{\sqrt{K+1}} = (K-1)\sqrt{K+1}$.
+\end{proof}
+
+\begin{remark}[Relation to Shor--Laflamme Weight Enumerators and Explicit Entanglement Deficits]\label{rem:sl-deficits}
+For $K=2$ in the Pauli basis, $A_\psi(1,y)$ is the quantum weight enumerator of Shor and Laflamme~\cite{SL97}, and~\eqref{eq:purity-law} gives a three-line elementary proof of the pure-state dual MacWilliams identity extended to arbitrary qudit dimension $K \ge 2$ and arbitrary basis $\mathcal{B}$. The entanglement deficit $(1+(K-1)y)^n - A_\psi(1,y) = \sum_S y^{|S|}(1-y)^{n-|S|}K^{|S|}(1-\Tr(\rho_S^2))$ directly quantifies multipartite entanglement across all bipartitions:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item For any $2$-qubit pure state with Schmidt form $|\psi(\theta)\rangle = \cos\theta|00\rangle + \sin\theta|11\rangle$ and tangle $t = \sin^2(2\theta) \in [0,1]$, $\Tr(\rho_{\{1\}}^2) = \Tr(\rho_{\{2\}}^2) = 1 - \frac{t}{2}$, giving the exact identity
+  \[
+    A_{\psi(\theta)}(1,y) \;=\; (1+y)^2 - 2t\,y(1-y).
+  \]
+  \item For the $3$-qubit GHZ state $|\mathrm{GHZ}_3\rangle = \frac{1}{\sqrt{2}}(|000\rangle+|111\rangle)$ ($\Tr(\rho_S^2) = \frac{1}{2}$ for $|S|\in\{1,2\}$),
+  \[
+    A_{\mathrm{GHZ}_3}(1,y) \;=\; 1 + 3y^2 + 4y^3 \;=\; (1+y)^3 - 3y(1-y^2).
+  \]
+  \item For the $3$-qubit W state $|W_3\rangle = \frac{1}{\sqrt{3}}(|001\rangle+|010\rangle+|100\rangle)$ ($\Tr(\rho_S^2) = \frac{5}{9}$ for $|S|\in\{1,2\}$),
+  \[
+    A_{W_3}(1,y) \;=\; 1 + \tfrac{1}{3}y + 3y^2 + \tfrac{11}{3}y^3 \;=\; (1+y)^3 - \tfrac{8}{3}y(1-y^2).
+  \]
+\end{itemize}
+All three identities are verified symbolically with zero floating-point arithmetic in our companion suite. Notice also that for $y > 1$, the factor $(1-y)^{n-|S|}$ alternates in sign, allowing entangled states to \emph{exceed} $(1+(K-1)y)^n$---precisely the mechanism driving the phase transition in Section~\ref{sec:phase-transition}.
+\end{remark}
+
+%======================================================================
+\section{Exact Quantum Boolean Radius for Qubits and General Qudits}\label{sec:exact-qbr}
+%======================================================================
+
+Theorem~\ref{thm:purity-duality} immediately settles the exact value of $\qBr_{n,2,\Pauli}(\mathrm{all})$ for all $n \ge 1$ and the sharp basis-infimum for all $K \ge 2$.
+
+\begin{theorem}[Exact Quantum Boolean Radius]\label{thm:exact-qbr}
+Let $K \ge 2$ and $n \ge 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=4pt]
+  \item \emph{(Universal Qudit Lower Bound and Single-Site Upper Bound.)} For every Hermitian trace-orthonormal basis $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ of $M_K(\C)$, define the single-qudit Bloch $\ell_1$-maximum $L_1(\mathcal{B}) := \max_{\|\phi\|_2=1}\sum_{a=1}^{K^2-1}|\langle\phi|E_a|\phi\rangle|$. Then $L_1(\mathcal{B}) \le (K-1)\sqrt{K+1}$ and
+  \begin{equation}\label{eq:qudit-qbr-sandwich}
+    \frac{2^{1/n}-1}{(K-1)\sqrt{K+1}}
+    \;\le\; \qBr_{n,K,\mathcal{B}}(\mathrm{all})
+    \;\le\; \frac{2^{1/n}-1}{L_1(\mathcal{B})}.
+  \end{equation}
+  \item \emph{(Exact Qubit Pauli Formula---Resolution of~\cite[Remark~5.6]{VZ24}.)} For $K=2$ in the Pauli basis, $L_1(\Pauli) = \sqrt{3}$, and hence for \emph{every} $n \ge 1$:
+  \begin{equation}\label{eq:exact-qubit-qbr}
+    \qBr_{n,2,\Pauli}(\mathrm{all}) \;=\; \frac{2^{1/n}-1}{\sqrt{3}},
+    \qquad
+    \lim_{n\to\infty} n\,\qBr_{n,2,\Pauli}(\mathrm{all}) \;=\; \frac{\ln 2}{\sqrt{3}} \approx 0.400189.
+  \end{equation}
+  \item \emph{(Exact Basis Infimum for All $K \ge 2$.)} For every $K \ge 2$, there exists an explicit Hermitian trace-orthonormal basis $\mathcal{B}_*$ of $M_K(\C)$, obtained from $\GM(K)$ by a single real orthogonal Householder reflection in $O(K^2-1)$, satisfying $L_1(\mathcal{B}_*) = (K-1)\sqrt{K+1}$. Consequently, for every $K \ge 2$ and every $n \ge 1$,
+  \begin{equation}\label{eq:exact-qudit-inf}
+    \inf_{\mathcal{B}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{all})
+    \;=\; \qBr_{n,K,\mathcal{B}_*}(\mathrm{all})
+    \;=\; \frac{2^{1/n}-1}{(K-1)\sqrt{K+1}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Set $r_{n,K} := \frac{2^{1/n}-1}{(K-1)\sqrt{K+1}}$. Since $K \ge 2$ and $n \ge 1$, we have $2 \le K^n$, equivalently $2^{1/n} \le K$, so $2^{1/n} - 1 \le K - 1$ and hence $r_{n,K} \le (K+1)^{-1/2}$. Thus $r_{n,K}$ lies strictly in (or at the endpoint of) the subcritical window of Theorem~\ref{thm:purity-duality}(c). For every pure state $|\psi\rangle \in (\C^K)^{\otimes n}$,~\eqref{eq:subcritical-ceiling} gives
+\[
+  1 + \sum_{\alpha \ne 0} r_{n,K}^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|
+  \;=\; \sum_\alpha r_{n,K}^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|
+  \;\le\; \Bigl(1 + (K-1)\sqrt{K+1}\,r_{n,K}\Bigr)^n
+  \;=\; (2^{1/n})^n \;=\; 2.
+\]
+Therefore $\sum_{\alpha \ne 0} r_{n,K}^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle| \le 1$ for all unit vectors $|\psi\rangle$. By Theorem~\ref{thm:purity-duality}(a), $\qBr_{n,K,\mathcal{B}}(\mathrm{all}) \ge r_{n,K}$.
+
+For the upper bound, let $|\phi_*\rangle \in \C^K$ achieve $L_1(\mathcal{B}) = \sum_{a=1}^{K^2-1}|\langle\phi_*|E_a|\phi_*\rangle|$ (by Cauchy--Schwarz on $\sum_{a=1}^{K^2-1}|\langle\phi_*|E_a|\phi_*\rangle|^2 = K\Tr((|\phi_*\rangle\langle\phi_*|)^2) - 1 = K-1$, we have $L_1(\mathcal{B}) \le \sqrt{(K^2-1)(K-1)} = (K-1)\sqrt{K+1}$). Taking the product state $|\psi_*\rangle = |\phi_*\rangle^{\otimes n}$ gives
+\[
+  \sum_{\alpha \ne 0} r^{|\alpha|}|\langle\psi_*|E_\alpha|\psi_*\rangle|
+  \;=\; \bigl(1 + L_1(\mathcal{B})\,r\bigr)^n - 1.
+\]
+For every $r > \frac{2^{1/n}-1}{L_1(\mathcal{B})}$, this sum strictly exceeds $2 - 1 = 1$, so by Theorem~\ref{thm:purity-duality}(a) the rank-$1$ reflection $A_{\psi_*} = I - 2|\psi_*\rangle\langle\psi_*|$ violates the Bohr inequality. Hence $\qBr_{n,K,\mathcal{B}}(\mathrm{all}) \le \frac{2^{1/n}-1}{L_1(\mathcal{B})}$.
+
+\medskip
+\noindent\emph{Part (b).} For $K=2$ and $\mathcal{B} = \Pauli$, the Clifford magic state $\rho_{\mathrm{magic}} = \frac{1}{2}\bigl(I + \frac{X+Y+Z}{\sqrt{3}}\bigr)$ satisfies $\rho_{\mathrm{magic}}^\dagger = \rho_{\mathrm{magic}}$, $\Tr(\rho_{\mathrm{magic}}) = 1$, and $\rho_{\mathrm{magic}}^2 = \rho_{\mathrm{magic}}$ (hence is a pure state $|\phi_*\rangle\langle\phi_*|$) with $|\langle\phi_*|\sigma_a|\phi_*\rangle| = \frac{1}{\sqrt{3}}$ for $a \in \{1,2,3\}$. Thus $L_1(\Pauli) = \sqrt{3} = (2-1)\sqrt{2+1}$, so both sides of~\eqref{eq:qudit-qbr-sandwich} coincide and yield~\eqref{eq:exact-qubit-qbr}.
+
+\medskip
+\noindent\emph{Part (c).} Fix $K \ge 2$ and let $\{G_1,\dots,G_{K^2-1}\}$ be the traceless elements of $\GM(K)$. Let $v \in \R^{K^2-1}$ be the Bloch vector of the pure state $|0\rangle\langle 0|$, i.e., $v_a := \langle 0|G_a|0\rangle$. By~\eqref{eq:partial-trace-parseval} for $n=1$, $\|v\|_2^2 = K\Tr((|0\rangle\langle 0|)^2) - 1 = K - 1$. Consider the flat target vector
+\[
+  w \;:=\; \frac{1}{\sqrt{K+1}}(1,1,\dots,1)^T \in \R^{K^2-1},
+\]
+which satisfies $\|w\|_2^2 = \frac{K^2-1}{K+1} = K - 1 = \|v\|_2^2$. Define $Q \in O(K^2-1)$ to be $I_{K^2-1}$ if $v = w$, and otherwise the real orthogonal Householder reflection
+\[
+  Q \;:=\; I_{K^2-1} - \frac{2}{\|v-w\|_2^2}(v-w)(v-w)^T \;\in\; O(K^2-1).
+\]
+Since $\|v\|_2^2 = \|w\|_2^2$, we have $2(v-w)^T v = \|v-w\|_2^2$, hence $Q v = w$. Setting $E_a^* := \sum_{b=1}^{K^2-1} Q_{ab} G_b$ for $1 \le a \le K^2-1$ and $E_0^* := I_K$ yields a Hermitian trace-orthonormal basis $\mathcal{B}_*$ (since $\frac{1}{K}\Tr(E_a^* E_b^*) = (Q Q^T)_{ab} = \delta_{ab}$) in which $\langle 0|E_a^*|0\rangle = (Qv)_a = \frac{1}{\sqrt{K+1}}$ for all $a = 1,\dots,K^2-1$. Thus $L_1(\mathcal{B}_*) = \sum_{a=1}^{K^2-1}\frac{1}{\sqrt{K+1}} = (K-1)\sqrt{K+1}$, so~\eqref{eq:qudit-qbr-sandwich} forces equality in~\eqref{eq:exact-qudit-inf}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $n$-qubit quantum Boolean radius $\qBr_{n,2,\Pauli}(\mathrm{all}) = (2^{1/n}-1)/\sqrt{3}$ (Theorem~\ref{thm:exact-qbr}(b)) compared with the prior lower bound $(2^{1/n}-1)/9$ of Volberg--Zhang~\cite[Remark~5.6]{VZ24} and the classical Boolean radius $\Br_n(\mathrm{all}) = 2^{1/n}-1$ of Defant--Masty{\l}o--P\'erez~\cite{DMP18}.}
+\label{tab:qubit-qbr}
+{\small
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & VZ24 $\frac{2^{1/n}-1}{9}$ & \textbf{Exact $\qBr_{n,2,\Pauli}(\mathrm{all})$} & DMP18 $2^{1/n}-1$ & $n\,\qBr_{n,2,\Pauli}(\mathrm{all})$ \\
+\midrule
+$1$   & $0.111111$ & $\mathbf{0.577350}$ & $1.000000$ & $0.577350$ \\
+$2$   & $0.046024$ & $\mathbf{0.239146}$ & $0.414214$ & $0.478293$ \\
+$3$   & $0.028880$ & $\mathbf{0.150065}$ & $0.259921$ & $0.450196$ \\
+$4$   & $0.021023$ & $\mathbf{0.109239}$ & $0.189207$ & $0.436955$ \\
+$5$   & $0.016522$ & $\mathbf{0.085851}$ & $0.148698$ & $0.429255$ \\
+$10$  & $0.007975$ & $\mathbf{0.041438}$ & $0.071774$ & $0.414384$ \\
+$100$ & $0.000773$ & $\mathbf{0.004016}$ & $0.006956$ & $0.401579$ \\
+\midrule
+$\infty$ ($\times n$) & $0.077016$ & $\mathbf{0.400189}$ & $0.693147$ & $\ln 2 / \sqrt{3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:qubit-qbr} summarizes the exact improvement over~\cite[Remark~5.6]{VZ24} across $n$. For $K \ge 3$ in the fixed generalized Gell--Mann basis $\GM(K)$, the universal lower bound $r_{n,K}$ and the product-state upper bound $(2^{1/n}-1)/L_1(\GM(K))$ differ only by a small basis-shape factor: for instance, numerical optimization gives $L_1(\GM(3)) \approx 3.7836$ vs.\ $2\sqrt{4} = 4$ (within $5.4\%$), $L_1(\GM(4)) \approx 6.1634$ vs.\ $3\sqrt{5} \approx 6.7082$ (within $8.1\%$), and $L_1(\GM(5)) \approx 8.8644$ vs.\ $4\sqrt{6} \approx 9.7980$ (within $9.5\%$).
+
+%======================================================================
+\section{Entanglement Phase Transition of the Weighted Pauli/Qudit \texorpdfstring{$\ell_1$}{l1}-Norm}\label{sec:phase-transition}
+%======================================================================
+
+A natural question arises from Theorem~\ref{thm:purity-duality}(c): does the product-state ceiling $P_{n,K}(r) := \bigl(1 + (K-1)\sqrt{K+1}\,r\bigr)^n$ govern the locality-weighted $\ell_1$-norm
+\[
+  M_{n,K,\mathcal{B}}(r) \;:=\; \sup_{\|\psi\|_2 = 1} \sum_{\alpha \in \{0,\dots,K^2-1\}^n} r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|
+\]
+for \emph{all} $r \ge 0$, or does entanglement eventually break product-state optimality at larger $r$? Note that at $r = 1$ and $K = 2$, $\log_2\bigl(2^{-n} M_{n,2,\Pauli}(1)\bigr)$ is precisely one-half the maximal stabilizer R\'enyi-$\frac{1}{2}$ entropy (magic) of $n$-qubit pure states~\cite{LOH22}. We prove that $M_{n,K,\mathcal{B}}(r)$ undergoes a sharp \emph{entanglement phase transition} between a subcritical product-rigid regime and a supercritical entangled-dominant regime.
+
+\begin{theorem}[Entanglement Phase Transition]\label{thm:phase-transition}
+Let $K \ge 2$ and let $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ be any Hermitian trace-orthonormal basis of $M_K(\C)$. Define the thresholds
+\[
+  r_{\mathrm{rig}}(K) \;:=\; \frac{1}{\sqrt{K+1}},
+  \qquad
+  r_{\Haar}(K) \;:=\; \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}}.
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=4pt]
+  \item \emph{(Subcritical Product Rigidity and Exact Parseval Tangency.)} For every $r \in [0, r_{\mathrm{rig}}(K)]$ and every $n \ge 1$,
+  \[
+    M_{n,K,\mathcal{B}}(r) \;\le\; \Bigl(1 + (K-1)\sqrt{K+1}\,r\Bigr)^n,
+  \]
+  with exact equality for all $n \ge 1$ in the Pauli basis ($K=2$) and in the Householder basis $\mathcal{B}_*$ ($K \ge 2$). Moreover, the purity ceiling is strictly tighter than the global Parseval--Cauchy--Schwarz bound $\bigl(K(1+(K^2-1)r^2)\bigr)^{n/2}$ for all $r \ne r_{\mathrm{rig}}(K)$ and exactly tangent to it at $r = r_{\mathrm{rig}}(K)$ via the universal identity
+  \begin{equation}\label{eq:parseval-tangency}
+    K\bigl(1 + (K^2-1)r^2\bigr) - \Bigl(1 + (K-1)\sqrt{K+1}\,r\Bigr)^2
+    \;=\; (K-1)\Bigl(\sqrt{K+1}\,r - 1\Bigr)^2 \;\ge\; 0.
+  \end{equation}
+  \item \emph{(Non-Asymptotic Haar-State Lower Bound via Exact $S_4$ Weingarten Moments.)} For every $n \ge 1$, $D = K^n$, and every traceless basis operator $E_\alpha$ ($\alpha \ne 0$), a Haar-random pure state $|\psi\rangle \sim \Haar(\C^D)$ satisfies
+  \begin{equation}\label{eq:weingarten-4th}
+    \E\bigl[\langle\psi|E_\alpha|\psi\rangle^2\bigr] \;=\; \frac{1}{D+1},
+    \qquad
+    \E\bigl[\langle\psi|E_\alpha|\psi\rangle^4\bigr] \;=\; \frac{3D^2 + 6\Tr(E_\alpha^4)}{D(D+1)(D+2)(D+3)} \;<\; \frac{9}{(D+1)^2},
+  \end{equation}
+  and hence $\E\bigl[|\langle\psi|E_\alpha|\psi\rangle|\bigr] \ge \frac{1}{3\sqrt{D+1}}$. Consequently, for every $n \ge 1$ and every $r \ge 0$,
+  \begin{equation}\label{eq:haar-nonasymp}
+  \begin{aligned}
+    M_{n,K,\mathcal{B}}(r)
+    &\;\ge\; \E_{\psi \sim \Haar}\!\left[\sum_\alpha r^{|\alpha|}|\langle\psi|E_\alpha|\psi\rangle|\right] \\
+    &\;\ge\; 1 + \frac{\bigl(1 + (K^2-1)r\bigr)^n - 1}{3\sqrt{K^n+1}}
+    \;\ge\; \frac{1}{3\sqrt{2}}\left(\frac{1+(K^2-1)r}{\sqrt{K}}\right)^n.
+  \end{aligned}
+  \end{equation}
+  For $K=2$ and $\mathcal{B} = \Pauli$, one has the exact closed-form Beta moment
+  \begin{equation}\label{eq:exact-beta-pauli}
+    \E_{\psi \sim \Haar}\bigl[|\langle\psi|\sigma_\alpha|\psi\rangle|\bigr]
+    \;=\; 2^{1-2^n}\binom{2^n-1}{2^{n-1}}
+    \;=\; \sqrt{\frac{2}{\pi}}\,2^{-n/2}\bigl(1 + O(2^{-n})\bigr) \qquad (\alpha \ne 0).
+  \end{equation}
+  \item \emph{(Supercritical Exponential Entanglement Advantage.)} For every $K \ge 2$ and every $r > r_{\Haar}(K)$,
+  \[
+    \rho_K(r) \;:=\; \frac{1 + (K^2-1)r}{\sqrt{K}\bigl(1 + (K-1)\sqrt{K+1}\,r\bigr)} \;>\; 1,
+  \]
+  and therefore $M_{n,K,\mathcal{B}}(r) / P_{n,K}(r) \ge \frac{1}{3\sqrt{2}}\,\rho_K(r)^n \to +\infty$ exponentially as $n \to \infty$. The threshold ratio satisfies
+  \[
+    \frac{r_{\Haar}(K)}{r_{\mathrm{rig}}(K)} \;=\; \frac{\sqrt{K+1}+\sqrt{K}}{\sqrt{K}+1}
+    \;\in\; \left[\frac{\sqrt{3}+\sqrt{2}}{\sqrt{2}+1},\, 2\right) \approx [1.303225,\, 2).
+  \]
+  In particular, $r_{\Haar}(K) < 1$ for \emph{every} $K \ge 2$ via the exact identity
+  \begin{equation}\label{eq:r1-haar-beats-prod}
+    \bigl(K^{3/2} - 1\bigr)^2 - (K-1)^2(K+1) \;=\; K\bigl(\sqrt{K}-1\bigr)^2 \;>\; 0,
+  \end{equation}
+  so Haar-random entangled states beat every product state exponentially at $r = 1$ (unweighted qudit $\ell_1$-magic) in every local dimension $K \ge 2$.
+  \item \emph{(Exact $2$-Qubit Rotated-Bell Crossover.)} For $n = 2$, $K = 2$, and $\mathcal{B} = \Pauli$, let $U_Q := \frac{i}{\sqrt{3}}(X+Y+Z) \in SU(2)$ and let $|\psi_Q\rangle := (I_2 \otimes U_Q)\frac{|01\rangle-|10\rangle}{\sqrt{2}}$. Then
+  \[
+    \sum_{s \in \{0,1,2,3\}^2} r^{|s|}|\langle\psi_Q|\sigma_s|\psi_Q\rangle| \;=\; 1 + 5r^2,
+  \]
+  which strictly exceeds the product ceiling $(1+\sqrt{3}\,r)^2$ if and only if $r > \sqrt{3}$ (since $(1+5r^2) - (1+\sqrt{3}\,r)^2 = 2r(r-\sqrt{3})$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} The subcritical bound and its exactness on $\Pauli$ and $\mathcal{B}_*$ follow directly from Theorem~\ref{thm:purity-duality}(c) and Theorem~\ref{thm:exact-qbr}. Expanding the left-hand side of~\eqref{eq:parseval-tangency} directly yields
+\begin{align*}
+  K\bigl(1 + (K^2-1)r^2\bigr) &- \Bigl(1 + (K-1)\sqrt{K+1}\,r\Bigr)^2 \\
+  &\;=\; (K-1) - 2(K-1)\sqrt{K+1}\,r + (K-1)(K+1)r^2 \\
+  &\;=\; (K-1)\Bigl(\sqrt{K+1}\,r - 1\Bigr)^2,
+\end{align*}
+which vanishes if and only if $r = (K+1)^{-1/2} = r_{\mathrm{rig}}(K)$.
+
+\medskip
+\noindent\emph{Part (b).} By unitary invariance of the Haar measure on the unit sphere of $\C^D$ (Schur--Weyl duality), the $t$-th moment operator of $|\psi\rangle\langle\psi|$ is the normalized projector onto $\mathrm{Sym}^t(\C^D)$:
+\[
+  \E_{\psi \sim \Haar}\bigl[(|\psi\rangle\langle\psi|)^{\otimes t}\bigr]
+  \;=\; \frac{1}{D(D+1)\cdots(D+t-1)}\sum_{\pi \in S_t} P_\pi,
+\]
+where $P_\pi$ permutes the $t$ tensor factors of $(\C^D)^{\otimes t}$. Consequently, for any operator $E \in M_D(\C)$,
+\[
+  \E\bigl[\langle\psi|E|\psi\rangle^t\bigr]
+  \;=\; \frac{1}{D(D+1)\cdots(D+t-1)}\sum_{\pi \in S_t} \prod_{c \in \mathrm{cyc}(\pi)} \Tr(E^{|c|}).
+\]
+Fix $\alpha \ne 0$ and set $E := E_\alpha$, which is Hermitian with $\Tr(E) = 0$ and $\Tr(E^2) = D$.
+For $t = 2$, $S_2$ has one identity permutation contributing $(\Tr E)^2 = 0$ and one transposition contributing $\Tr(E^2) = D$, yielding $\E[\langle\psi|E_\alpha|\psi\rangle^2] = \frac{D}{D(D+1)} = \frac{1}{D+1}$.
+For $t = 4$, every permutation $\pi \in S_4$ with a fixed point ($1$-cycle) contributes a factor $\Tr(E) = 0$ and vanishes. The $9$ derangements of $S_4$ partition into exactly $3$ double transpositions of cycle type $(2,2)$, each contributing $(\Tr(E^2))^2 = D^2$, and $6$ four-cycles of cycle type $(4)$, each contributing $\Tr(E^4)$. This establishes the equality in~\eqref{eq:weingarten-4th}.
+
+To bound $\Tr(E_\alpha^4)$ uniformly over \emph{all} bases $\mathcal{B}$, let $\lambda_1,\dots,\lambda_K \in \R$ be the eigenvalues of a single-site basis element $E_a$ ($a \ge 1$). Since $\sum_{j=1}^K \lambda_j^2 = \Tr(E_a^2) = K$, we have $\Tr(E_a^4) = \sum_{j=1}^K \lambda_j^4 \le (\sum_{j=1}^K \lambda_j^2)^2 = K^2$ (while for $a = 0$, $\Tr(I_K^4) = K$). Taking products across the $n$ tensor sites gives
+\[
+  \Tr(E_\alpha^4) \;=\; \prod_{j=1}^n \Tr(E_{\alpha_j}^4) \;\le\; K^{2|\alpha|} K^{n-|\alpha|} \;=\; K^{n+|\alpha|} \;\le\; K^{2n} \;=\; D^2.
+\]
+Hence $3D^2 + 6\Tr(E_\alpha^4) \le 9D^2$. Since $(D+2)(D+3) = D^2+5D+6 > D^2+D = D(D+1)$ for all $D \ge 1$, we obtain
+\[
+  \E\bigl[\langle\psi|E_\alpha|\psi\rangle^4\bigr]
+  \;\le\; \frac{9D^2}{D(D+1)(D+2)(D+3)} \;<\; \frac{9}{(D+1)^2}.
+\]
+Now apply H\"older's inequality to $X := |\langle\psi|E_\alpha|\psi\rangle|$ with exponents $3$ and $3/2$:
+\[
+  \E[X^2] \;=\; \E\bigl[X^{2/3}\cdot X^{4/3}\bigr] \;\le\; (\E[X])^{2/3}\,(\E[X^4])^{1/3},
+\]
+so
+\[
+  \E[X] \;\ge\; \frac{(\E[X^2])^{3/2}}{(\E[X^4])^{1/2}}
+  \;>\; \frac{(D+1)^{-3/2}}{3(D+1)^{-1}} \;=\; \frac{1}{3\sqrt{D+1}}.
+\]
+Summing over all $\alpha$ (with the $\alpha = 0$ term equal to $1$, and using $1 \ge \frac{1}{3\sqrt{D+1}}$ and $D+1 \le 2D$ for $D \ge 1$) yields~\eqref{eq:haar-nonasymp}.
+
+For $K = 2$ and $\mathcal{B} = \Pauli$, every non-identity Pauli string $\sigma_\alpha$ ($\alpha \ne 0$) has eigenvalues $+1$ and $-1$, each of multiplicity $m := 2^{n-1}$. Writing $|\psi\rangle$ in an eigenbasis of $\sigma_\alpha$, the sum $B := \sum_{j=1}^m |\psi_j|^2$ of the squared amplitudes on the $+1$ eigenspace follows the symmetric Beta distribution $\mathrm{Beta}(m,m)$ on $[0,1]$, and $\langle\psi|\sigma_\alpha|\psi\rangle = 2B - 1$. A direct Beta integral gives
+\begin{align*}
+  \E\bigl[|2B-1|\bigr]
+  &\;=\; \frac{2}{\mathrm{B}(m,m)}\int_{1/2}^1 (2x-1)\,x^{m-1}(1-x)^{m-1}\,dx \\
+  &\;=\; \frac{2}{\mathrm{B}(m,m)}\cdot\frac{1}{m}\cdot 2^{-2m}
+  \;=\; 2^{1-2m}\binom{2m-1}{m},
+\end{align*}
+since $\frac{d}{dx}\bigl[-x^m(1-x)^m/m\bigr] = (2x-1)x^{m-1}(1-x)^{m-1}$ and $\mathrm{B}(m,m) = \frac{((m-1)!)^2}{(2m-1)!}$, establishing~\eqref{eq:exact-beta-pauli}.
+
+\medskip
+\noindent\emph{Part (c).} The condition $\rho_K(r) > 1$ rearranges to
+\[
+  \Bigl((K^2-1) - (K-1)\sqrt{K(K+1)}\Bigr)r \;>\; \sqrt{K} - 1.
+\]
+Factoring the left-hand coefficient as $(K-1)\sqrt{K+1}(\sqrt{K+1}-\sqrt{K}) > 0$ and multiplying numerator and denominator by $(\sqrt{K+1}+\sqrt{K})$ (using $(\sqrt{K+1}-\sqrt{K})(\sqrt{K+1}+\sqrt{K}) = 1$ and $K-1 = (\sqrt{K}-1)(\sqrt{K}+1)$) yields the exact threshold
+\[
+  r \;>\; \frac{\sqrt{K}-1}{(K-1)\sqrt{K+1}(\sqrt{K+1}-\sqrt{K})}
+  \;=\; \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}} \;=\; r_{\Haar}(K).
+\]
+Dividing by $r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$ gives $\frac{r_{\Haar}(K)}{r_{\mathrm{rig}}(K)} = \frac{\sqrt{K+1}+\sqrt{K}}{\sqrt{K}+1}$. Setting $u := \sqrt{K} \ge \sqrt{2}$, we rewrite
+\[
+  \frac{\sqrt{u^2+1}+u}{u+1}
+  \;=\; 1 + \frac{\sqrt{u^2+1}-1}{u+1}
+  \;=\; 1 + \frac{u^2}{(u+1)(\sqrt{u^2+1}+1)},
+\]
+whose derivative with respect to $u > 0$ is strictly positive (since $u \mapsto \frac{u}{u+1}$ and $u \mapsto \frac{u}{\sqrt{u^2+1}+1}$ are both strictly increasing and positive on $(0,\infty)$), with limit $2$ as $u \to \infty$. At $r = 1$, $\rho_K(1) = \frac{K^{3/2}}{1+(K-1)\sqrt{K+1}} > 1$ follows directly from the polynomial identity~\eqref{eq:r1-haar-beats-prod}, which is strictly positive for every $K \ge 2$.
+
+\medskip
+\noindent\emph{Part (d).} One checks directly that $U_Q^\dagger U_Q = \frac{1}{3}(X+Y+Z)^2 = I_2$ and $\det(U_Q) = 1$, and its adjoint action on Pauli matrices is the $\pi$-rotation around $(1,1,1)/\sqrt{3}$:
+\[
+  U_Q^\dagger \sigma_b U_Q \;=\; \sum_{a=1}^3 Q_{ab}\sigma_a,
+  \qquad Q \;=\; \frac{1}{3}\begin{pmatrix} -1 & 2 & 2 \\ 2 & -1 & 2 \\ 2 & 2 & -1 \end{pmatrix} \in SO(3).
+\]
+For the singlet $|\Psi^-\rangle = \frac{|01\rangle-|10\rangle}{\sqrt{2}}$, we have $\langle\Psi^-|(\sigma_a\otimes I)|\Psi^-\rangle = \langle\Psi^-|(I\otimes \sigma_b)|\Psi^-\rangle = 0$ and $\langle\Psi^-|(\sigma_a\otimes \sigma_b)|\Psi^-\rangle = -\delta_{ab}$ for $a,b\in\{1,2,3\}$. Hence $|\psi_Q\rangle = (I_2\otimes U_Q)|\Psi^-\rangle$ has vanishing weight-$1$ Pauli expectations and weight-$2$ expectations $\langle\psi_Q|(\sigma_a\otimes \sigma_b)|\psi_Q\rangle = -Q_{ab}$. Therefore
+\[
+  \sum_{s \in \{0,1,2,3\}^2} r^{|s|}|\langle\psi_Q|\sigma_s|\psi_Q\rangle|
+  \;=\; 1 + r^2 \sum_{a,b=1}^3 |Q_{ab}|
+  \;=\; 1 + r^2\left(3\cdot\frac{1}{3} + 6\cdot\frac{2}{3}\right)
+  \;=\; 1 + 5r^2,
+\]
+and $(1+5r^2) - (1+\sqrt{3}\,r)^2 = 2r^2 - 2\sqrt{3}\,r = 2r(r-\sqrt{3}) > 0 \iff r > \sqrt{3}$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Entanglement phase-transition thresholds $r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$ vs.\ $r_{\Haar}(K)$ (Theorem~\ref{thm:phase-transition}), unweighted ($r=1$) product base $1+(K-1)\sqrt{K+1}$ vs.\ Haar base $K^{3/2}$, and exact $n=1$ worst-basis quantum Boolean radius $\inf_{\mathcal{B}}\qBr_{1,K,\mathcal{B}}(\mathrm{all}) = \bigl((K-1)\sqrt{K+1}\bigr)^{-1}$.}
+\label{tab:phase-transition}
+\begin{tabular}{rrrrrrr}
+\toprule
+$K$ & $r_{\mathrm{rig}}(K)$ & $r_{\Haar}(K)$ & $r_{\Haar}/r_{\mathrm{rig}}$ & $P_{1,K}(1)$ & $K^{3/2}$ & $\inf_{\mathcal{B}}\qBr_{1,K,\mathcal{B}}(\mathrm{all})$ \\
+\midrule
+$2$  & $0.577350$ & $0.752418$ & $1.303225$ & $2.732051$ & $2.828427$ & $0.577350$ \\
+$3$  & $0.500000$ & $0.683013$ & $1.366025$ & $5.000000$ & $5.196152$ & $0.250000$ \\
+$4$  & $0.447214$ & $0.631476$ & $1.412023$ & $7.708204$ & $8.000000$ & $0.149071$ \\
+$5$  & $0.408248$ & $0.591110$ & $1.447917$ & $10.797959$ & $11.180340$ & $0.102062$ \\
+$10$ & $0.301511$ & $0.469325$ & $1.556576$ & $30.849623$ & $31.622777$ & $0.033501$ \\
+$20$ & $0.218218$ & $0.361084$ & $1.654695$ & $88.068905$ & $89.442719$ & $0.011485$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:phase-transition} exhibits the sharp quantitative window $[r_{\mathrm{rig}}(K), r_{\Haar}(K)]$ across local dimensions $K$. Note that our numerical experiments on $n=2$ qubits (exhaustive over all $2^{15} = 32{,}768$ sign vectors $\epsilon \in \{\pm 1\}^{15}$) confirm that $M_{2,2,\Pauli}(r) = (1+\sqrt{3}\,r)^2$ holds even up to $r = 1$, so for $n=2$ the exact onset of entanglement advantage occurs strictly above $r = 1$ (and by Theorem~\ref{thm:phase-transition}(d) at most at $r = \sqrt{3}$), whereas as $n \to \infty$ the thermodynamic critical point $r_c(K) := \inf\{r > 0 : \limsup_{n\to\infty} M_{n,K,\mathcal{B}}(r)^{1/n} > 1 + (K-1)\sqrt{K+1}\,r\}$ is rigorously pinned to $[r_{\mathrm{rig}}(K), r_{\Haar}(K)]$.
+
+%======================================================================
+\section{Non-Hermitian Collapse, \texorpdfstring{$\ell_2$}{l2}-Bohr Radius, and Centered Operators}\label{sec:nonhermitian}
+%======================================================================
+
+In~\cite[Remark~5.4]{VZ24}, Volberg and Zhang remarked that their reduction to real-valued Boolean functions requires self-adjointness $A = A^\dagger$ and left the case of general (non-Hermitian) operators $A \in M_2(\C)^{\otimes n}$ open. We show that the answer is a sharp dichotomy: the standard $\ell_1$-Bohr radius collapses identically to zero, while two canonical complex variants remain strictly positive.
+
+\begin{theorem}[Non-Hermitian Collapse vs.\ $\ell_2$-Bohr and Centered Complex Radii]\label{thm:nonhermitian}
+Let $K \ge 2$, $n \ge 1$, and let $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ be any Hermitian trace-orthonormal basis of $M_K(\C)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=4pt]
+  \item \emph{(Exact Non-Hermitian Collapse.)} For all $n \ge 1$, $K \ge 2$, and every $\mathcal{B}$,
+  \[
+    \qBr_{n,K,\mathcal{B}}^{\C}(\mathrm{all}) \;=\; 0.
+  \]
+  (The identical construction $f_\varepsilon(x) = 1 + i\varepsilon x_1$ shows that the classical complex Boolean radius $\Br_n^{\C}(\mathrm{all})$ for functions $f:\{-1,1\}^n \to \C$ also vanishes identically.)
+  \item \emph{(Non-Hermitian $\ell_2$-Bohr Radius.)} Define
+  \[
+    \qBr_{n,K,\mathcal{B}}^{(2)}(\mathrm{all})
+    \;:=\; \sup\Bigl\{ r \ge 0 : |\hat{A}_0|^2 + \Bigl(\sum_{\alpha \ne 0} |\hat{A}_\alpha|\, r^{|\alpha|}\Bigr)^2 \le \|A\|_\op^2 \quad \forall\, A \in M_K(\C)^{\otimes n} \Bigr\}.
+  \]
+  Then for all $n \ge 1$, $K \ge 2$, and every $\mathcal{B}$,
+  \begin{equation}\label{eq:l2-bohr-bound}
+    \qBr_{n,K,\mathcal{B}}^{(2)}(\mathrm{all}) \;\ge\; \sqrt{\frac{2^{1/n}-1}{K^2-1}},
+  \end{equation}
+  with \emph{exact equality} $\qBr_{1,2,\Pauli}^{(2)}(\mathrm{all}) = \frac{1}{\sqrt{3}}$ at $n=1, K=2$.
+  \item \emph{(Centered Complex Operators.)} For the class of all (possibly non-Hermitian) traceless operators ($\hat{A}_0 = 0$),
+  \begin{equation}\label{eq:centered-complex}
+    \sqrt{\frac{2^{1/n}-1}{K^2-1}}
+    \;\le\; \qBr_{n,K,\mathcal{B}}^{\C,0}(\mathrm{all})
+    \;\le\; \qBr_{n,K,\mathcal{B}}(\mathrm{hom}),
+  \end{equation}
+  with exact equality $\qBr_{1,2,\Pauli}^{\C,0}(\mathrm{all}) = \frac{1}{\sqrt{3}}$ at $n=1, K=2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Fix any $r > 0$. Consider $A_\varepsilon := I_D + i\varepsilon (E_1 \otimes I_K^{\otimes (n-1)})$ for $\varepsilon > 0$. Since $E_1$ is Hermitian,
+\[
+  A_\varepsilon^\dagger A_\varepsilon \;=\; I_D + \varepsilon^2 (E_1^2 \otimes I_K^{\otimes (n-1)}),
+\]
+and hence $\|A_\varepsilon\|_\op = \sqrt{1 + \varepsilon^2 \|E_1\|_\op^2}$. Because $\Tr(E_1^2) = K$, we have $1 \le \|E_1\|_\op^2 \le K$. On the other hand, $A_\varepsilon$ has only two nonzero Fourier coefficients, $\hat{A}_{\varepsilon,0} = 1$ and $\hat{A}_{\varepsilon,(1,0,\dots,0)} = i\varepsilon$, so $\sum_\alpha |\hat{A}_{\varepsilon,\alpha}| r^{|\alpha|} = 1 + \varepsilon r$. Choosing $\varepsilon := \min\bigl(1, \frac{r}{K}\bigr) > 0$, we have $\varepsilon \|E_1\|_\op^2 \le \varepsilon K \le r$, whence
+\[
+  (1 + \varepsilon r)^2 - \bigl(1 + \varepsilon^2 \|E_1\|_\op^2\bigr)
+  \;=\; \varepsilon\bigl(2r + \varepsilon r^2 - \varepsilon \|E_1\|_\op^2\bigr)
+  \;\ge\; \varepsilon\bigl(r + \varepsilon r^2\bigr) \;>\; 0.
+\]
+Thus $\sum_\alpha |\hat{A}_{\varepsilon,\alpha}| r^{|\alpha|} > \|A_\varepsilon\|_\op$. Since $r > 0$ was arbitrary, $\qBr_{n,K,\mathcal{B}}^{\C}(\mathrm{all}) = 0$.
+
+\medskip
+\noindent\emph{Part (b).} For any $A \in M_K(\C)^{\otimes n}$, Parseval's identity gives $|\hat{A}_0|^2 + \sum_{\alpha \ne 0}|\hat{A}_\alpha|^2 = D^{-1}\Tr(A^\dagger A) \le \|A\|_\op^2$, so $\sum_{\alpha \ne 0}|\hat{A}_\alpha|^2 \le \|A\|_\op^2 - |\hat{A}_0|^2$. Applying Cauchy--Schwarz over $\alpha \ne 0$,
+\[
+  \left(\sum_{\alpha \ne 0} |\hat{A}_\alpha|\, r^{|\alpha|}\right)^2
+  \;\le\; \left(\sum_{\alpha \ne 0} r^{2|\alpha|}\right)\left(\sum_{\alpha \ne 0} |\hat{A}_\alpha|^2\right)
+  \;=\; \Bigl(\bigl(1 + (K^2-1)r^2\bigr)^n - 1\Bigr)\sum_{\alpha \ne 0} |\hat{A}_\alpha|^2.
+\]
+Whenever $r \le \sqrt{\frac{2^{1/n}-1}{K^2-1}}$, the prefactor $\bigl(1+(K^2-1)r^2\bigr)^n - 1 \le 1$, so $|\hat{A}_0|^2 + (\sum_{\alpha \ne 0}|\hat{A}_\alpha|r^{|\alpha|})^2 \le |\hat{A}_0|^2 + (\|A\|_\op^2 - |\hat{A}_0|^2) = \|A\|_\op^2$, proving~\eqref{eq:l2-bohr-bound}.
+
+At $n=1, K=2$ in the Pauli basis, fix $a \in [0,1)$ and set $A := a I_2 + i\sqrt{1-a^2}\,\frac{X+Y+Z}{\sqrt{3}}$. Since $(X+Y+Z)^2 = 3I_2$, we have $A^\dagger A = (a^2 + (1-a^2))I_2 = I_2$, so $\|A\|_\op = 1$, while $|\hat{A}_0|^2 = a^2$ and $\sum_{s\ne 0}|\hat{A}_s|r = \sqrt{3}\sqrt{1-a^2}\,r$. Thus $a^2 + 3(1-a^2)r^2 \le 1$ holds if and only if $r \le \frac{1}{\sqrt{3}}$, proving exact equality $\qBr_{1,2,\Pauli}^{(2)}(\mathrm{all}) = \frac{1}{\sqrt{3}}$.
+
+\medskip
+\noindent\emph{Part (c).} If $\hat{A}_0 = 0$, the $\ell_2$-Bohr inequality in Part~(b) reduces directly to $\sum_{\alpha \ne 0}|\hat{A}_\alpha|r^{|\alpha|} \le \|A\|_\op$, immediately yielding the lower bound in~\eqref{eq:centered-complex}. The upper bound holds because every homogeneous self-adjoint operator of degree $d \ge 1$ is traceless ($\hat{A}_0 = 0$). At $n=1, K=2$, the Hermitian operator $A = \frac{X+Y+Z}{\sqrt{3}}$ has $\hat{A}_0 = 0$, $\|A\|_\op = 1$, and $\sum_{s\ne 0}|\hat{A}_s|r = \sqrt{3}\,r$, forcing $\qBr_{1,2,\Pauli}^{\C,0}(\mathrm{all}) = \frac{1}{\sqrt{3}}$.
+\end{proof}
+
+%======================================================================
+\section{Strict Quantum--Classical Separation for Homogeneous Observables}\label{sec:homogeneous}
+%======================================================================
+
+We now turn to the homogeneous and fixed-degree classes $\mathrm{hom}$, $(=d)$, and $(\le d)$, resolving whether the asymptotic quantum homogeneous radius $\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom})$ is strictly separated from the classical Boolean limit $1$ of~\cite[Theorem~1.2]{DMP18}.
+
+We first record a simple, basis-invariant algebraic lemma.
+
+\begin{lemma}[Basis-Invariant Second-Moment Casimir]\label{lem:casimir}
+For every $K \ge 2$ and every Hermitian trace-orthonormal basis $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ of $M_K(\C)$,
+\begin{equation}\label{eq:casimir}
+  \sum_{a=1}^{K^2-1} E_a^2 \;=\; (K^2 - 1) I_K,
+\end{equation}
+and consequently, for every $n \ge 1$ and $1 \le d \le n$,
+\begin{equation}\label{eq:degree-d-variance}
+  \sum_{|\alpha| = d} E_\alpha^2 \;=\; \binom{n}{d}(K^2-1)^d\, I_{K^n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{B}'$ be any other Hermitian trace-orthonormal basis of $M_K(\C)$, related to $\mathcal{B}$ by an orthogonal matrix $Q \in O(K^2-1)$ via $E'_a = \sum_{b=1}^{K^2-1} Q_{ab} E_b$. Then
+\[
+  \sum_{a=1}^{K^2-1} (E'_a)^2
+  \;=\; \sum_{b,c=1}^{K^2-1} \Bigl(\sum_{a=1}^{K^2-1} Q_{ab} Q_{ac}\Bigr) E_b E_c
+  \;=\; \sum_{b=1}^{K^2-1} E_b^2.
+\]
+Thus $\sum_{a=0}^{K^2-1} E_a^2 = I_K + \sum_{a=1}^{K^2-1} E_a^2$ is invariant under all Hermitian trace-orthonormal bases. Evaluating it in the Hermitian matrix-unit basis (or directly in the complex orthonormal basis $\{\sqrt{K}|j\rangle\langle k|\}_{0 \le j,k < K}$, since $\sum_a E_a E_a^\dagger$ is invariant under all unitary changes of trace-orthonormal basis) gives
+\[
+  \sum_{a=0}^{K^2-1} E_a^2
+  \;=\; \sum_{j,k=0}^{K-1} \bigl(\sqrt{K}|j\rangle\langle k|\bigr)\bigl(\sqrt{K}|k\rangle\langle j|\bigr)
+  \;=\; K \sum_{j,k=0}^{K-1} |j\rangle\langle j| \;=\; K^2 I_K.
+\]
+Subtracting $E_0^2 = I_K$ yields~\eqref{eq:casimir}. Summing over all $\binom{n}{d}$ subsets $S \subseteq [n]$ of size $d$ gives
+\[
+  \sum_{|\alpha|=d} E_\alpha^2
+  \;=\; \sum_{|S|=d} \left(\bigotimes_{j\in S}\sum_{a=1}^{K^2-1} E_a^2\right) \otimes I_{[n]\setminus S}
+  \;=\; \binom{n}{d}(K^2-1)^d I_{K^n},
+\]
+proving~\eqref{eq:degree-d-variance}.
+\end{proof}
+
+Let $\BH_{M_K,\mathcal{B}}^{=d}$ denote the least constant $C$ such that $\|\hat{A}_{\mathcal{B}}\|_{\frac{2d}{d+1}} \le C\|A\|_\op$ for all $n \ge 1$ and all degree-$d$ homogeneous self-adjoint $A \in M_K(\C)^{\otimes n}$, and define the exponential growth base
+\[
+  B(K,\mathcal{B}) \;:=\; \limsup_{d\to\infty} \bigl(\BH_{M_K,\mathcal{B}}^{=d}\bigr)^{1/d}.
+\]
+
+\begin{theorem}[Strict Quantum--Classical Separation on $\mathrm{hom}$ and Fixed-Degree Bounds]\label{thm:homogeneous}
+Let $K \ge 2$ and let $\mathcal{B} = \{I_K, E_1, \dots, E_{K^2-1}\}$ be any Hermitian trace-orthonormal basis of $M_K(\C)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=4pt]
+  \item \emph{(Fixed-Degree Two-Sided Bounds.)} For every $n \ge 1$ and every $1 \le d \le n$,
+  \begin{equation}\label{eq:fixed-degree-sandwich}
+    \frac{1}{\bigl(\BH_{M_K,\mathcal{B}}^{=d}\bigr)^{1/d}(K^2-1)^{\frac{d-1}{2d}}\binom{n}{d}^{\frac{d-1}{2d^2}}}
+    \;\le\; \qBr_{n,K,\mathcal{B}}(=d)
+    \;\le\; \frac{\bigl(2n\ln K + 2\ln 2 + 1\bigr)^{1/(2d)}}{\sqrt{K^2-1}\,\binom{n}{d}^{1/(2d)}}.
+  \end{equation}
+  In particular, for every fixed $d \ge 1$, $\qBr_{n,K,\mathcal{B}}(=d) = \Theta_{K,d}\bigl(n^{-\frac{d-1}{2d}}\bigr)$ as $n \to \infty$, and for $K=2$ in the Pauli basis at degree $1$,
+  \begin{equation}\label{eq:exact-deg1}
+    \qBr_{n,2,\Pauli}(=1) \;=\; \qBr_{n,2,\Pauli}(\le 1) \;=\; \frac{1}{\sqrt{3}} \qquad (\forall\, n \ge 1).
+  \end{equation}
+  \item \emph{(Universal Homogeneous Separation.)} For every $K \ge 2$ and every basis $\mathcal{B}$,
+  \begin{equation}\label{eq:hom-sandwich}
+  \begin{aligned}
+    \frac{1}{B(K,\mathcal{B})\sqrt{K^2-1}}
+    &\;\le\; \liminf_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom}) \\
+    &\;\le\; \limsup_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom})
+    \;\le\; \frac{1}{\sqrt{K^2-1}} \;<\; 1.
+  \end{aligned}
+  \end{equation}
+  Here $B(K,\mathcal{B}) \le \sqrt{\mu_0(K)^2 + \frac{1}{2}K m_K} = K + O(\ln^2 K)$ unconditionally for all $K \ge 2$ and all $\mathcal{B}$ (by~\cite{Eri26}, where $m_K \in \{2K-2,2K\}$ and $\mu_0(K) = \sqrt{K}\sum_{m=1}^{K-1}(m(m+1))^{-1/2}$).
+  \item \emph{(Sharpening of~\cite[Theorem~5.5]{VZ24} for Qubits.)} For $K=2$ and $\mathcal{B} = \Pauli$, one has $B(2,\Pauli) \le \sqrt{3}$ by a self-contained six-line random-axis coloring, yielding
+  \begin{equation}\label{eq:qubit-hom-sandwich}
+    \frac{1}{3}
+    \;\le\; \liminf_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,2,\Pauli}(\mathrm{hom})
+    \;\le\; \limsup_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,2,\Pauli}(\mathrm{hom})
+    \;\le\; \frac{1}{\sqrt{3}},
+  \end{equation}
+  which strictly tightens~\eqref{eq:vz-hom-bracket} from $\bigl[\frac{1}{3\sqrt{3}}, 1\bigr]$ to $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$ from both sides (cutting the upper-to-lower ratio by $3\times$) and proves strict quantum--classical separation against $\lim_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\Br_n(\mathrm{hom}) = 1$. Moreover, for fixed $d \ge 2$, combining~\eqref{eq:fixed-degree-sandwich} with~\cite[Theorem~5.5]{VZ24} and~\cite[Theorem~1.2]{DMP18} gives $\Omega_d(n^{-\frac{d-1}{2d}}) \le \qBr_{n,2,\Pauli}(\le d) \le \qBr_{n,2,\Pauli}(=d) \le \frac{(2n\ln 2 + 2\ln 2 + 1)^{1/(2d)}}{\sqrt{3}\binom{n}{d}^{1/(2d)}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} For the lower bound in~\eqref{eq:fixed-degree-sandwich}, let $A = A^\dagger \in M_K(\C)^{\otimes n}$ be homogeneous of degree $d \in \{1,\dots,n\}$. There are $N_{n,K,d} := \binom{n}{d}(K^2-1)^d$ multi-indices with $|\alpha|=d$. For $d \ge 2$, applying H\"older's inequality with conjugate exponents $p = \frac{2d}{d+1}$ and $q = \frac{2d}{d-1}$ together with the definition of $\BH_{M_K,\mathcal{B}}^{=d}$ yields
+\[
+  \sum_{|\alpha|=d} |\hat{A}_\alpha|
+  \;\le\; N_{n,K,d}^{\frac{d-1}{2d}}\,\|\hat{A}\|_{p}
+  \;\le\; \binom{n}{d}^{\frac{d-1}{2d}}(K^2-1)^{\frac{d-1}{2}}\,\BH_{M_K,\mathcal{B}}^{=d}\,\|A\|_\op.
+\]
+(For $d = 1$, $p = 1$ and $\frac{d-1}{2d} = 0$, so the same inequality holds directly.) Taking $d$-th roots gives the lower bound in~\eqref{eq:fixed-degree-sandwich}.
+
+For the upper bound in~\eqref{eq:fixed-degree-sandwich}, consider the random degree-$d$ homogeneous self-adjoint operator
+\[
+  A \;=\; \sum_{|\alpha|=d} \varepsilon_\alpha E_\alpha,
+\]
+where $\{\varepsilon_\alpha\}_{|\alpha|=d}$ are independent Rademacher signs ($\PP(\varepsilon_\alpha = \pm 1) = \frac{1}{2}$). Deterministically, $\sum_{|\alpha|=d}|\hat{A}_\alpha|\,r^d = N_{n,K,d}\,r^d$. By Lemma~\ref{lem:casimir}, the matrix variance parameter is exactly
+\[
+  \sigma^2 \;:=\; \Bigl\|\sum_{|\alpha|=d} E_\alpha^2\Bigr\|_\op \;=\; \binom{n}{d}(K^2-1)^d \;=\; N_{n,K,d}.
+\]
+By the Matrix Rademacher inequality~\cite[Theorem~4.1.1]{Tro12} (using $\E[e^{\theta \varepsilon_\alpha E_\alpha}] = \cosh(\theta E_\alpha) \preceq e^{\theta^2 E_\alpha^2/2}$ and Lieb's concavity theorem on $M_D(\C)$, $D = K^n$), for every $t > 0$,
+\[
+  \PP\bigl(\|A\|_\op \ge t\bigr) \;\le\; 2D\,\exp\!\left(-\frac{t^2}{2\sigma^2}\right) \;=\; 2K^n\exp\!\left(-\frac{t^2}{2N_{n,K,d}}\right).
+\]
+Choosing $t := \sqrt{N_{n,K,d}\,(2n\ln K + 2\ln 2 + 1)}$ gives $2K^n\exp(-t^2/(2N_{n,K,d})) = e^{-1/2} < 1$, so there exists a deterministic sign choice $\varepsilon^*$ with $\|A(\varepsilon^*)\|_\op < t$. Evaluating the Bohr inequality on $A(\varepsilon^*)$ forces
+\begin{align*}
+  N_{n,K,d}\,r^d &\;\le\; \sqrt{N_{n,K,d}\,(2n\ln K + 2\ln 2 + 1)} \\
+  \;\Longrightarrow\;
+  r &\;\le\; \frac{(2n\ln K + 2\ln 2 + 1)^{1/(2d)}}{N_{n,K,d}^{1/(2d)}}
+  \;=\; \frac{(2n\ln K + 2\ln 2 + 1)^{1/(2d)}}{\sqrt{K^2-1}\,\binom{n}{d}^{1/(2d)}},
+\end{align*}
+proving the upper bound in~\eqref{eq:fixed-degree-sandwich}.
+
+For~\eqref{eq:exact-deg1}, let $A = c_0 I + \sum_{j=1}^n \vec{v}_j \cdot \vec{\sigma}_j \in M_2(\C)^{\otimes n}$ be any self-adjoint operator of degree $\le 1$ ($c_0 \in \R$, $\vec{v}_j \in \R^3$). Because the single-qubit operators $\vec{v}_j \cdot \vec{\sigma}_j$ act on distinct tensor factors with eigenvalues $\pm\|\vec{v}_j\|_2$, the extreme eigenvalues of $A$ are $c_0 \pm \sum_{j=1}^n \|\vec{v}_j\|_2$, whence $\|A\|_\op = |c_0| + \sum_{j=1}^n \|\vec{v}_j\|_2$. By Cauchy--Schwarz in $\R^3$, $\|\vec{v}_j\|_1 \le \sqrt{3}\,\|\vec{v}_j\|_2$, so at $r = 1/\sqrt{3}$,
+\[
+  |c_0| + \frac{1}{\sqrt{3}}\sum_{j=1}^n \|\vec{v}_j\|_1
+  \;\le\; |c_0| + \sum_{j=1}^n \|\vec{v}_j\|_2 \;=\; \|A\|_\op.
+\]
+Conversely, $A = \frac{X+Y+Z}{\sqrt{3}} \otimes I^{\otimes(n-1)}$ is homogeneous of degree $1$ with $\|A\|_\op = 1$ and $\sum_{|\alpha|=1}|\hat{A}_\alpha|r = \sqrt{3}\,r$, forcing $\qBr_{n,2,\Pauli}(\le 1) = \qBr_{n,2,\Pauli}(=1) = \frac{1}{\sqrt{3}}$.
+
+\medskip
+\noindent\emph{Part (b).} For the upper bound in~\eqref{eq:hom-sandwich}, take $n \ge 8$ and set $d := \lfloor \ln n \rfloor \in [2, n/2]$. Using the elementary Stirling bound $d! \le e\sqrt{d}\,(d/e)^d$, we have
+\[
+  \binom{n}{d} \;=\; \frac{n(n-1)\cdots(n-d+1)}{d!}
+  \;\ge\; \frac{(n-d)^d}{e\sqrt{d}\,(d/e)^d}
+  \;=\; \frac{1}{e\sqrt{d}}\left(\frac{e(n-d)}{d}\right)^d,
+\]
+and hence $\binom{n}{d}^{1/(2d)} \ge (e\sqrt{d})^{-1/(2d)}\,e^{1/2}\sqrt{\frac{n-d}{d}}$. Substituting this into the upper bound of~\eqref{eq:fixed-degree-sandwich} gives
+\begin{align*}
+  \qBr_{n,K,\mathcal{B}}(\mathrm{hom})
+  &\;\le\; \qBr_{n,K,\mathcal{B}}(=d) \\
+  &\;\le\; \frac{1}{\sqrt{K^2-1}}\sqrt{\frac{d}{n-d}}\, e^{-1/2}\,n^{1/(2d)}
+  \Bigl(\bigl(2\ln K + \tfrac{2\ln 2 + 1}{n}\bigr)e\sqrt{d}\Bigr)^{1/(2d)}.
+\end{align*}
+As $n \to \infty$ with $d = \lfloor\ln n\rfloor$, we have $\sqrt{\frac{d}{n-d}} \sim \sqrt{\frac{\ln n}{n}}$, $n^{1/(2d)} = \exp\bigl(\frac{\ln n}{2\lfloor\ln n\rfloor}\bigr) \to e^{1/2}$ (which cancels $e^{-1/2}$ identically!), and $\bigl((2\ln K + o(1))e\sqrt{d}\bigr)^{1/(2d)} = \exp\bigl(O(\frac{\ln\ln n}{\ln n})\bigr) \to 1$. Therefore
+\[
+  \limsup_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom}) \;\le\; \frac{1}{\sqrt{K^2-1}} \;<\; 1.
+\]
+
+For the lower bound in~\eqref{eq:hom-sandwich}, fix an integer $d_0 \ge 2$ and put $B_{d_0} := \sup_{m > d_0} (\BH_{M_K,\mathcal{B}}^{=m})^{1/m}$. For every $1 \le d \le d_0$, the lower bound in~\eqref{eq:fixed-degree-sandwich} gives $\qBr_{n,K,\mathcal{B}}(=d) = \Omega_{K,d_0}(n^{-(d_0-1)/(2d_0)})$, so $\sqrt{n/\ln n}\,\qBr_{n,K,\mathcal{B}}(=d) \to +\infty$ as $n \to \infty$ because $(d_0-1)/(2d_0) < 1/2$.
+For $d > d_0$, we have $(K^2-1)^{\frac{d-1}{2d}} \le \sqrt{K^2-1}$ and $\binom{n}{d} \le \bigl(\frac{en}{d}\bigr)^d$, so $\binom{n}{d}^{\frac{d-1}{2d^2}} \le \exp(h_n(d))$, where
+\[
+  h_n(d) \;:=\; \frac{d-1}{2d}\bigl(1 + \ln n - \ln d\bigr) \qquad (d \in [1, n]).
+\]
+Differentiating gives $h_n'(d) = \frac{2 + \ln n - d - \ln d}{2d^2}$. Since $2 + \ln n - d - \ln d$ is strictly decreasing in $d \ge 1$, positive at $d=1$ (for $n \ge 1$), and negative at $d = \ln n + 2$, $h_n$ attains its unique global maximum on $[1,n]$ at $d^* \in [1, \ln n + 2]$ satisfying $d^* + \ln d^* = 2 + \ln n$. Substituting $1 + \ln n - \ln d^* = d^* - 1$ directly into $h_n(d^*)$ yields the exact identity
+\[
+  h_n(d^*) \;=\; \frac{(d^*-1)^2}{2d^*} \;=\; \frac{d^*}{2} - 1 + \frac{1}{2d^*}
+  \;=\; \frac{2 + \ln n - \ln d^*}{2} - 1 + \frac{1}{2d^*}
+  \;=\; \frac{1}{2}\ln\!\left(\frac{n}{d^*}\right) + \frac{1}{2d^*}.
+\]
+Since $d^* = (1+o(1))\ln n$, we obtain $\exp(h_n(d^*)) = (1+o(1))\sqrt{\frac{n}{\ln n}}$ uniformly over all $d \in [1,n]$. Consequently, for every fixed $d_0 \ge 2$,
+\[
+  \liminf_{n\to\infty}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(\mathrm{hom})
+  \;=\; \liminf_{n\to\infty}\min_{d_0 < d \le n}\sqrt{\frac{n}{\ln n}}\,\qBr_{n,K,\mathcal{B}}(=d)
+  \;\ge\; \frac{1}{B_{d_0}\sqrt{K^2-1}}.
+\]
+Letting $d_0 \to \infty$ gives $B_{d_0} \to B(K,\mathcal{B})$, establishing~\eqref{eq:hom-sandwich}. The general bound $B(K,\mathcal{B}) \le \sqrt{\mu_0(K)^2 + \frac{1}{2}Km_K}$ follows immediately from~\cite[Theorem~1.1, Theorem~1.2, and Corollary~4.3]{Eri26} together with subexponentiality of the classical Boolean BH constant $\BH_{\le d}^{\{\pm 1\}} \le e^{c\sqrt{d\log d}}$~\cite{DMP19}.
+
+\medskip
+\noindent\emph{Part (c).} To keep~\eqref{eq:qubit-hom-sandwich} completely self-contained, we derive $B(2,\Pauli) \le \sqrt{3}$ in six lines (cf.~\cite{BSVZ26,Eri26}). Given any degree-$d$ homogeneous self-adjoint $A = \sum_{|\alpha|=d}\hat{A}_\alpha \sigma_\alpha \in M_2(\C)^{\otimes n}$ and any axis vector $c = (c_1,\dots,c_n) \in \{1,2,3\}^n$, define the Boolean function $f_c : \{-1,1\}^n \to \R$ by $f_c(x) := \langle\psi_{c,x}|A|\psi_{c,x}\rangle$, where $|\psi_{c,x}\rangle = \bigotimes_{j=1}^n |e_{c_j,x_j}\rangle$ and $\sigma_{c_j}|e_{c_j,x_j}\rangle = x_j|e_{c_j,x_j}\rangle$. Since $\langle e_{c_j,x_j}|\sigma_a|e_{c_j,x_j}\rangle = x_j\delta_{a,c_j}$ for $a\in\{1,2,3\}$, $f_c$ is homogeneous of degree $d$ with Fourier--Walsh coefficients $\hat{f}_c(S) = \hat{A}_{\alpha(c,S)}$ (where $\alpha(c,S)_j = c_j$ if $j\in S$ and $0$ otherwise) and $\|f_c\|_\infty \le \|A\|_\op$. Applying the Boolean Bohnenblust--Hille inequality~\cite{DMP19} with $p = \frac{2d}{d+1}$ to $f_c$ and averaging over $c \sim \mathrm{Unif}(\{1,2,3\}^n)$, every multi-index $\alpha$ with $|\alpha|=d$ occurs with probability $3^{-d}$, so
+\[
+  3^{-d}\sum_{|\alpha|=d} |\hat{A}_\alpha|^p
+  \;=\; \E_c\bigl[\|\hat{f}_c\|_p^p\bigr]
+  \;\le\; \bigl(\BH_{\le d}^{\{\pm 1\}}\,\|A\|_\op\bigr)^p
+  \;\Longrightarrow\;
+  \BH_{M_2,\Pauli}^{=d} \;\le\; 3^{\frac{d+1}{2}}\,\BH_{\le d}^{\{\pm 1\}}.
+\]
+Taking $d$-th roots and using $(\BH_{\le d}^{\{\pm 1\}})^{1/d} \to 1$~\cite{DMP19} yields $B(2,\Pauli) \le \sqrt{3}$. Plugging $K=2$ and $B(2,\Pauli) \le \sqrt{3}$ into~\eqref{eq:hom-sandwich} yields $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$, establishing~\eqref{eq:qubit-hom-sandwich}.
+\end{proof}
+
+%======================================================================
+\section{Formal Verification in Lean 4.36.0 and Zero-Float SymPy}\label{sec:formal}
+%======================================================================
+
+Every universal combinatorial, algebraic, and discrete structural pillar underlying Theorems~\ref{thm:purity-duality}--\ref{thm:homogeneous} has been formalized in standalone, Mathlib-free \textbf{Lean~4.36.0} (\texttt{Init} only, compiled with \texttt{-DwarningAsError=true}) and independently cross-checked by an AST-audited zero-float \textbf{SymPy} verification suite in the public MIT companion repository \url{https://github.com/lluiseriksson/quantum-bohr-radius-purity-duality}.
+
+\subsection{Standalone Choice-Free Lean 4.36.0 Formalization (18/18 Theorems Audited)}
+
+The module \texttt{lean/QuantumBohr.lean} proves 18 theorems with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and \textbf{zero \texttt{Classical.choice}}---as certified by running \texttt{\#print axioms} on all 18 theorems in \texttt{lean/AuditAxioms.lean} (3 theorems are literally axiom-free; 15 depend only on \texttt{[propext, Quot.sound]}):
+{\sloppy
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Universal all-$n$ Purity--Weight-Enumerator Law (Theorem~\ref{thm:purity-duality}):}
+  the five lemmas {\footnotesize\nolinkurl{purity_weight_enumerator_identity}}, {\footnotesize\nolinkurl{weightPoly_at_one_sub}}, {\footnotesize\nolinkurl{purity_weight_enumerator_eval}}, {\footnotesize\nolinkurl{puritySum_add}}, and {\footnotesize\nolinkurl{purity_bound_universal}} prove by structural induction over all $n \in \N$, all weight tables $W : (\mathrm{Fin}\,n \to \mathrm{Bool}) \to \Z$, and all rational parameters $y = p/q \in [0,1]$ ($0 \le p \le q$) the exact binomial purity identity and the universal purity ceiling $q^n A_\psi(1,p/q) \le (q + (K-1)p)^n$ whenever every partial-trace purity satisfies $\sum_{T\subseteq S} W_T \le K^{|S|}$.
+  \item \emph{Cauchy--Schwarz equalization and exact subcritical feasibility (Theorems~\ref{thm:purity-duality}--\ref{thm:exact-qbr}):}
+  the lemmas {\footnotesize\nolinkurl{cs_equalization_nat}}, {\footnotesize\nolinkurl{subcritical_rn_feasible}} (proving $2 \le K^n$ for all $K \ge 2, n \ge 1$), and {\footnotesize\nolinkurl{qbr_improvement_factor_sq}} (axiom-free certification of $(3\sqrt{3})^2 = 27$ over~\cite[Remark~5.6]{VZ24}).
+  \item \emph{Entanglement phase transition and $S_4$ Weingarten algebra (Theorem~\ref{thm:phase-transition}):}
+  the six lemmas {\footnotesize\nolinkurl{parseval_tangency_identity}}, {\footnotesize\nolinkurl{haar_beats_product_at_r1}} (universal all-$K \ge 2$ proof of $(K^{3/2}-1)^2 > (K-1)^2(K+1)$ in integer form), {\footnotesize\nolinkurl{s4_derangement_counts}} (axiom-free certification of $3$ double transpositions and $6$ four-cycles in $S_4$), {\footnotesize\nolinkurl{weingarten_fourth_moment_denom}} (universal all-$D \ge 1$ bound $D(D+1)(D+2)(D+3) > D^2(D+1)^2$), {\footnotesize\nolinkurl{bell_crossover_identity}}, and {\footnotesize\nolinkurl{haar_ratio_upper_core}}.
+  \item \emph{Non-Hermitian collapse and homogeneous separation (Theorems~\ref{thm:nonhermitian}--\ref{thm:homogeneous}):}
+  the four lemmas {\footnotesize\nolinkurl{nonhermitian_collapse_qubit_margin}}, {\footnotesize\nolinkurl{nonhermitian_collapse_qudit_margin}}, {\footnotesize\nolinkurl{qubit_hom_strict_tightening}} (axiom-free), and {\footnotesize\nolinkurl{hom_strict_separation_all_K}}.
+\end{itemize}
+}
+Scope note: the Lean formalization certifies these universal integer, discrete-inductive, and algebraic pillars directly in \texttt{Init} without Mathlib, while the analytic steps (Schatten $S_1$--$S_\infty$ duality, complex matrix partial trace, Haar integration, and Tropp's Matrix Rademacher inequality) are proved in full detail in Sections~\ref{sec:purity}--\ref{sec:homogeneous} and symbolically cross-checked in SymPy.
+
+\subsection{Zero-Float SymPy Verification Suite}
+
+The module \texttt{scripts/verify\_zero\_float.py} (enforced by \texttt{tests/test\_quantum\_bohr.py}, 6/6 tests passing in $< 7\text{ s}$) passes a strict AST audit verifying zero floating-point literals and zero Python \texttt{/} (\texttt{ast.Div}) operators anywhere in the module. It symbolically verifies:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+  \item The symbolic binomial purity identity for $n=1,2,3$, the exact $2$-qubit Schmidt weight enumerator $(1+y)^2 - 2ty(1-y)$, the exact $3$-qubit GHZ and W deficits $3y(1-y^2)$ and $\frac{8}{3}y(1-y^2)$, and Cauchy--Schwarz equalization at $c = \sqrt{K+1}$;
+  \item Exact unitarity/purity of the $n=1,2$ magic-state reflections $I - 2\rho_{\mathrm{magic}}^{\otimes n}$ achieving Bohr sum $= 1$ at $r_n = (2^{1/n}-1)/\sqrt{3}$, and the exact Householder basis rotation $Qv = w$ for $K = 2, 3, 4$ (including full dense $3\times 3$ matrix orthogonality $Q^T Q = I_3$ at $K=2$);
+  \item Exact $r=1$ Haar-vs-product inequality, $K=2$ Parseval tangency, exact $r_{\Haar}(K)$ closed form, exhaustive $24$-permutation $S_4$ derangement classification, exact $\mathrm{Beta}(2^{n-1},2^{n-1})$ first absolute moments for $n=1,2,3$, and explicit $SU(2)$ construction $U_Q = \frac{i}{\sqrt{3}}(X+Y+Z)$ yielding $1+5r^2$ on the rotated Bell state;
+  \item Exact singular-value collapse of $I + i\varepsilon G_1$ for $K=2,3,4$ and exact $n=1, K=2$ $\ell_2$-Bohr saturation by $aI + i\sqrt{1-a^2}\frac{X+Y+Z}{\sqrt{3}}$;
+  \item Exact stationary point $d = \ln n$ with $e^{-1/2}e^{1/2}=1$ cancellation and strict separation $K^2-1 \ge 3 > 1$ for $K = 2,\dots,10$.
+\end{enumerate}
+
+%======================================================================
+\section{Open Problems}\label{sec:open}
+%======================================================================
+
+Our results leave three crisp open problems for future investigation:
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+  \item \textbf{Exact critical point $r_c(K)$ of the entanglement phase transition.} Theorem~\ref{thm:phase-transition} pins the thermodynamic critical radius $r_c(K)$ to $\bigl[(K+1)^{-1/2}, \frac{\sqrt{K+1}+\sqrt{K}}{(\sqrt{K}+1)\sqrt{K+1}}\bigr]$ (for qubits, $[0.57735, 0.75242]$). Is $r_c(K) = r_{\mathrm{rig}}(K) = (K+1)^{-1/2}$, or does product-state rigidity survive strictly beyond $(K+1)^{-1/2}$? In particular, what is the exact value of $\lim_{n\to\infty} M_{n,2,\Pauli}(1)^{1/n} \in [2\sqrt{2}, 2\sqrt{3}]$ governing the maximal asymptotic stabilizer R\'enyi-$\frac{1}{2}$ entropy density?
+  \item \textbf{Exact constant for homogeneous quantum observables.} Theorem~\ref{thm:homogeneous}(c) narrows $\sqrt{\frac{n}{\ln n}}\,\qBr_{n,2,\Pauli}(\mathrm{hom})$ to $\bigl[\frac{1}{3}, \frac{1}{\sqrt{3}}\bigr]$. Does the limit exist and equal $\frac{1}{\sqrt{3}}$, or does the exponential growth of $\BH_{M_2,\Pauli}^{=d}$~\cite{Slote26} force $\limsup < \frac{1}{\sqrt{3}}$?
+  \item \textbf{Exact quantum Boolean radius of the fixed Gell--Mann basis $\GM(K)$ for $K \ge 3$.} Theorem~\ref{thm:exact-qbr}(a) brackets $\qBr_{n,K,\GM}(\mathrm{all})$ within $<10\%$ for small $K \ge 3$; determining whether product states remain optimal in $\GM(K)$ at $r = (2^{1/n}-1)/L_1(\GM(K))$ would establish exact formulas for fixed $\GM(K)$.
+\end{enumerate}
+
+\section*{Acknowledgments and Disclosure}
+The manuscript is released under CC-BY-4.0 and the accompanying Lean~4.36.0 and SymPy verification repository under the MIT License. AI assistance (Google Antigravity) was used during mathematical exploration, symbolic verification, Lean~4 formalization, and manuscript preparation; all mathematical proofs, formal Lean theorems, and verification artifacts have been independently audited and verified.
+
+%======================================================================
+\begin{thebibliography}{99}
+
+\bibitem{BPSS14}
+F.~Bayart, D.~Pellegrino, and J.~B.~Seoane-Sep\'ulveda,
+\emph{The Bohr radius of the $n$-dimensional polydisk is equivalent to $\sqrt{(\log n)/n}$},
+Adv.\ Math.\ \textbf{264} (2014), 726--746.
+
+\bibitem{BSVZ26}
+L.~Becker, J.~Slote, A.~Volberg, and H.~Zhang,
+\emph{Approximating the operator norm of local Hamiltonians via few quantum states},
+arXiv:2509.11979 (2025).
+
+\bibitem{BK97}
+H.~P.~Boas and D.~Khavinson,
+\emph{Bohr's power series theorem in several variables},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{125} (1997), no.~10, 2975--2979.
+
+\bibitem{Boh14}
+H.~Bohr,
+\emph{A theorem concerning power series},
+Proc.\ London Math.\ Soc.\ (2) \textbf{13} (1914), 1--5.
+
+\bibitem{DFOC11}
+A.~Defant, L.~Frerick, J.~Ortega-Cerd\`a, M.~Ouna\"{\i}es, and K.~Seip,
+\emph{The Bohnenblust--Hille inequality for homogeneous polynomials is hypercontractive},
+Ann.\ of Math.\ (2) \textbf{174} (2011), no.~1, 485--497.
+
+\bibitem{DMP18}
+A.~Defant, M.~Masty{\l}o, and A.~P\'erez,
+\emph{Bohr's phenomenon for functions on the Boolean cube},
+J.\ Funct.\ Anal.\ \textbf{275} (2018), no.~11, 3115--3147.
+
+\bibitem{DMP19}
+A.~Defant, M.~Masty{\l}o, and A.~P\'erez,
+\emph{On the Fourier spectrum of functions on Boolean cubes},
+Math.\ Ann.\ \textbf{374} (2019), no.~1--2, 653--680.
+
+\bibitem{Eri26}
+L.~Eriksson,
+\emph{Sharp Chromatic, Spectral, and Basis-Invariant Noncommutative Bohnenblust--Hille Inequalities for Qudit Systems},
+AIRR.SCIENCE, \texttt{ARR-2026-6Q7ZC60VX78X0BP3} (2026), \url{https://airr.science/papers/ARR-2026-6Q7ZC60VX78X0BP3/}.
+
+\bibitem{HCP23}
+H.-Y.~Huang, S.~Chen, and J.~Preskill,
+\emph{Learning to predict arbitrary quantum processes},
+PRX Quantum \textbf{4} (2023), 040337.
+
+\bibitem{LOH22}
+L.~Leone, S.~F.~E.~Oliviero, and A.~Hamma,
+\emph{Stabilizer R\'enyi Entropy},
+Phys.\ Rev.\ Lett.\ \textbf{128} (2022), no.~5, 050402.
+
+\bibitem{MO10}
+A.~Montanaro and T.~J.~Osborne,
+\emph{Quantum Boolean functions},
+Chicago J.\ Theor.\ Comput.\ Sci.\ \textbf{2010} (2010), Article~1.
+
+\bibitem{RWZ24}
+C.~Rouz\'e, M.~Wirth, and H.~Zhang,
+\emph{Quantum Talagrand, KKL and Friedgut's theorems and the learnability of quantum Boolean functions},
+Comm.\ Math.\ Phys.\ \textbf{405} (2024), 95.
+
+\bibitem{SL97}
+P.~Shor and R.~Laflamme,
+\emph{Quantum analog of the MacWilliams identities for classical coding theory},
+Phys.\ Rev.\ Lett.\ \textbf{78} (1997), no.~8, 1600--1602.
+
+\bibitem{Slote26}
+J.~Slote,
+\emph{Lower bounds for noncommutative Bohnenblust--Hille inequalities and the quantum Fourier-entropy--influence conjecture},
+arXiv:2608.01424 (2026).
+
+\bibitem{SVZ24}
+J.~Slote, A.~Volberg, and H.~Zhang,
+\emph{Noncommutative Bohnenblust--Hille inequality for qudit systems},
+arXiv:2406.08509 (2024).
+
+\bibitem{Tro12}
+J.~A.~Tropp,
+\emph{User-friendly tail bounds for sums of random matrices},
+Found.\ Comput.\ Math.\ \textbf{12} (2012), no.~4, 389--434.
+
+\bibitem{VZ24}
+A.~Volberg and H.~Zhang,
+\emph{Noncommutative Bohnenblust--Hille inequalities},
+Math.\ Ann.\ \textbf{389} (2024), no.~2, 1657--1676.
+
+\end{thebibliography}
+
+\end{document}

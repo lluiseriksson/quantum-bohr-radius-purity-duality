@@ -1,0 +1,35 @@
+name: Verify Lean 4 & Zero-Float SymPy
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build QuantumBohr & Audit Axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean
+
+  sympy-pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install SymPy and pytest
+        run: pip install sympy pytest
+      - name: Run AST-audited zero-float SymPy tests
+        run: python -m pytest -v tests/test_quantum_bohr.py

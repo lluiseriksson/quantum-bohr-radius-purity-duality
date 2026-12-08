@@ -1,0 +1,20 @@
+import QuantumBohr
+
+#print axioms QuantumBohr.purity_weight_enumerator_identity
+#print axioms QuantumBohr.weightPoly_at_one_sub
+#print axioms QuantumBohr.purity_weight_enumerator_eval
+#print axioms QuantumBohr.puritySum_add
+#print axioms QuantumBohr.purity_bound_universal
+#print axioms QuantumBohr.cs_equalization_nat
+#print axioms QuantumBohr.subcritical_rn_feasible
+#print axioms QuantumBohr.qbr_improvement_factor_sq
+#print axioms QuantumBohr.parseval_tangency_identity
+#print axioms QuantumBohr.haar_beats_product_at_r1
+#print axioms QuantumBohr.weingarten_fourth_moment_denom
+#print axioms QuantumBohr.s4_derangement_counts
+#print axioms QuantumBohr.bell_crossover_identity
+#print axioms QuantumBohr.haar_ratio_upper_core
+#print axioms QuantumBohr.nonhermitian_collapse_qubit_margin
+#print axioms QuantumBohr.nonhermitian_collapse_qudit_margin
+#print axioms QuantumBohr.hom_strict_separation_all_K
+#print axioms QuantumBohr.qubit_hom_strict_tightening
