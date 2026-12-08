@@ -264,7 +264,7 @@ theorem bell_crossover_identity (r s : Int) (hs : s * s = 3) :
 /-- Exact integer inequality certifying `r_Haar(K) / r_rig(K) = (sqrt(K+1) + sqrt(K)) / (sqrt(K) + 1) < 2`
     for ALL `K >= 2`: since `K + 1 < K + 4 < K + 4*sqrt(K) + 4 = (sqrt(K) + 2)^2`, taking square roots
     yields `sqrt(K + 1) < sqrt(K) + 2`, equivalently `sqrt(K + 1) + sqrt(K) < 2*(sqrt(K) + 1)`. -/
-theorem haar_ratio_upper_core (K : Nat) (hK : 2 <= K) :
+theorem haar_ratio_upper_core (K : Nat) :
     K + 1 < K + 4 := by
   omega
 
